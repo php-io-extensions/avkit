@@ -115,6 +115,33 @@ it('makes and compares CMTimes', function (): void {
         ->and(CMTimeCompare(CMTimeMake(3, 2), CMTimeMake(1, 2)))->toBe(1);
 });
 
+it('seeks to the time asked for with no tolerance, between two frames', function (): void {
+    $item = AVPlayerItem::playerItemWithURL(NSURL::fileURLWithPath(videoFixture()));
+    $player = AVPlayer::playerWithPlayerItem($item);
+    pumpUntil($this->app, fn () => $item->status() !== AVPlayerItemStatus::UNKNOWN, 5.0);
+
+    $player->seekToTimeToleranceBeforeToleranceAfter(CMTimeMakeWithSeconds(0.95, 600), CMTimeMake(0, 1), CMTimeMake(0, 1));
+    pumpUntil($this->app, fn () => false, 0.3);
+
+    expect($item->status())->toBe(AVPlayerItemStatus::READY_TO_PLAY)
+        ->and(CMTimeGetSeconds($player->currentTime()))->toBe(0.95)
+        ->and(fn () => $player->seekToTimeToleranceBeforeToleranceAfter(CMTimeMake(1, 1), CMTimeMake(0, 1)))->toThrow(ArgumentCountError::class);
+});
+
+it('binds the failed-to-play-to-end notification and its error key', function (): void {
+    $heard = null;
+    $item = AVPlayerItem::playerItemWithURL(NSURL::fileURLWithPath(videoFixture()));
+    $token = NSNotificationCenter::defaultCenter()->addObserverForNameObjectQueueUsingBlock(AVPlayerItemFailedToPlayToEndTimeNotification, $item, null, function (NSNotification $note) use (&$heard): void {
+        $heard = $note->name();
+    });
+    NSNotificationCenter::defaultCenter()->postNotificationNameObject(AVPlayerItemFailedToPlayToEndTimeNotification, $item);
+    NSNotificationCenter::defaultCenter()->removeObserver($token);
+
+    expect(AVPlayerItemFailedToPlayToEndTimeNotification)->toBe('AVPlayerItemFailedToPlayToEndTimeNotification')
+        ->and(AVPlayerItemFailedToPlayToEndTimeErrorKey)->toBe('AVPlayerItemFailedToPlayToEndTimeErrorKey')
+        ->and($heard)->toBe(AVPlayerItemFailedToPlayToEndTimeNotification);
+});
+
 it('keeps playing past the end when the end action is none', function (): void {
     $player = AVPlayer::playerWithPlayerItem(null);
 

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d7125670959a3aaa98d9bf3e4e23d97b9ec89e0f */
+ * Stub hash: 1baba0ff0b974872b89e9ecdf542ffe8967b44e4 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_AVAsset_duration, 0, 0, CMTime, 0)
 ZEND_END_ARG_INFO()
@@ -159,6 +159,12 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVPlayer_seekToTime, 0, 1,
 	ZEND_ARG_OBJ_INFO(0, time, CMTime, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVPlayer_seekToTimeToleranceBeforeToleranceAfter, 0, 3, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, time, CMTime, 0)
+	ZEND_ARG_OBJ_INFO(0, toleranceBefore, CMTime, 0)
+	ZEND_ARG_OBJ_INFO(0, toleranceAfter, CMTime, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_AVPlayer_isMuted arginfo_class_AVAssetReaderOutput_alwaysCopiesSampleData
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVPlayer_setMuted, 0, 1, IS_VOID, 0)
@@ -237,6 +243,7 @@ ZEND_METHOD(AVPlayer, rate);
 ZEND_METHOD(AVPlayer, setRate);
 ZEND_METHOD(AVPlayer, currentTime);
 ZEND_METHOD(AVPlayer, seekToTime);
+ZEND_METHOD(AVPlayer, seekToTimeToleranceBeforeToleranceAfter);
 ZEND_METHOD(AVPlayer, isMuted);
 ZEND_METHOD(AVPlayer, setMuted);
 ZEND_METHOD(AVPlayer, volume);
@@ -333,6 +340,7 @@ static const zend_function_entry class_AVPlayer_methods[] = {
 	ZEND_ME(AVPlayer, setRate, arginfo_class_AVPlayer_setRate, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVPlayer, currentTime, arginfo_class_AVPlayer_currentTime, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVPlayer, seekToTime, arginfo_class_AVPlayer_seekToTime, ZEND_ACC_PUBLIC)
+	ZEND_ME(AVPlayer, seekToTimeToleranceBeforeToleranceAfter, arginfo_class_AVPlayer_seekToTimeToleranceBeforeToleranceAfter, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVPlayer, isMuted, arginfo_class_AVPlayer_isMuted, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVPlayer, setMuted, arginfo_class_AVPlayer_setMuted, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVPlayer, volume, arginfo_class_AVPlayer_volume, ZEND_ACC_PUBLIC)
@@ -348,6 +356,8 @@ static const zend_function_entry class_AVPlayer_methods[] = {
 static void register_AVFoundation_symbols(int module_number)
 {
 	REGISTER_STRING_CONSTANT("AVPlayerItemDidPlayToEndTimeNotification", appkit_cfstring_constant((CFStringRef) AVPlayerItemDidPlayToEndTimeNotification), CONST_PERSISTENT);
+	REGISTER_STRING_CONSTANT("AVPlayerItemFailedToPlayToEndTimeNotification", appkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeNotification), CONST_PERSISTENT);
+	REGISTER_STRING_CONSTANT("AVPlayerItemFailedToPlayToEndTimeErrorKey", appkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeErrorKey), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("AVMediaTypeVideo", appkit_cfstring_constant((CFStringRef) AVMediaTypeVideo), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("AVMediaTypeAudio", appkit_cfstring_constant((CFStringRef) AVMediaTypeAudio), CONST_PERSISTENT);
 	REGISTER_STRING_CONSTANT("AVFormatIDKey", appkit_cfstring_constant((CFStringRef) AVFormatIDKey), CONST_PERSISTENT);

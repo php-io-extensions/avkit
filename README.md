@@ -1,7 +1,7 @@
 # avkit
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/avkit/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/avkit/actions/workflows/ci.yml)
-[![AVFoundation API](https://img.shields.io/badge/AVFoundation_API-3.5%25_%2892%2F2658%29-blue?style=flat-square)](SUPPORT.md)
+[![AVFoundation API](https://img.shields.io/badge/AVFoundation_API-3.5%25_%2893%2F2658%29-blue?style=flat-square)](SUPPORT.md)
 
 1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.11.2. macOS only.
 

@@ -10,6 +10,18 @@ const AVPlayerItemDidPlayToEndTimeNotification = UNKNOWN;
 
 /**
  * @var string
+ * @cvalue appkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeNotification)
+ */
+const AVPlayerItemFailedToPlayToEndTimeNotification = UNKNOWN;
+
+/**
+ * @var string
+ * @cvalue appkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeErrorKey)
+ */
+const AVPlayerItemFailedToPlayToEndTimeErrorKey = UNKNOWN;
+
+/**
+ * @var string
  * @cvalue appkit_cfstring_constant((CFStringRef) AVMediaTypeVideo)
  */
 const AVMediaTypeVideo = UNKNOWN;
@@ -288,6 +300,8 @@ class AVPlayer extends NSObject
     public function currentTime(): CMTime {}
 
     public function seekToTime(CMTime $time): void {}
+
+    public function seekToTimeToleranceBeforeToleranceAfter(CMTime $time, CMTime $toleranceBefore, CMTime $toleranceAfter): void {}
 
     public function isMuted(): bool {}
 

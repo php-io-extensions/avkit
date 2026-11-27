@@ -300,6 +300,24 @@ ZEND_METHOD(AVPlayer, seekToTime)
 		[SELF(AVPlayer) seekToTime:value];
 	APPKIT_END
 }
+ZEND_METHOD(AVPlayer, seekToTimeToleranceBeforeToleranceAfter)
+{
+	zend_object *time, *before, *after;
+	CMTime value, tolerance_before, tolerance_after;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(time, avkit_ce_CMTime)
+		Z_PARAM_OBJ_OF_CLASS(before, avkit_ce_CMTime)
+		Z_PARAM_OBJ_OF_CLASS(after, avkit_ce_CMTime)
+	ZEND_PARSE_PARAMETERS_END();
+	if (!avkit_cmtime_from(time, 1, &value) || !avkit_cmtime_from(before, 2, &tolerance_before) || !avkit_cmtime_from(after, 3, &tolerance_after)) {
+		RETURN_THROWS();
+	}
+
+	APPKIT_BEGIN
+		[SELF(AVPlayer) seekToTime:value toleranceBefore:tolerance_before toleranceAfter:tolerance_after];
+	APPKIT_END
+}
 ANY_BOOL_GET(AVPlayer, AVPlayer, isMuted, isMuted)
 ANY_BOOL_SET(AVPlayer, AVPlayer, setMuted, setMuted)
 ANY_DOUBLE_GET(AVPlayer, AVPlayer, volume, volume)

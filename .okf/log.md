@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-27
+
+* `AVPlayer` `seekToTime:toleranceBefore:toleranceAfter:` (`seekToTimeToleranceBeforeToleranceAfter()`); `AVPlayerItemFailedToPlayToEndTimeNotification` and `AVPlayerItemFailedToPlayToEndTimeErrorKey`. Measured: with zero tolerances a seek to 0.95 s on the fixture reads 0.95 s back. `tests/PlaybackTest.php`; 40 passed, 2 skipped (probe builds only) on php@8.4 and php@8.4-zts. [bindings](api/bindings.md)
+
 ## 2026-11-12
 
 * Item video output and audio output for a player that draws its own pictures: `AVPlayerItemOutput`, `AVPlayerItemVideoOutput`, `AVPlayerItem` outputs, `AVPlayer` volume (AVFoundation); `AVAudioEngine`, nodes, `AVAudioFormat`, `AVAudioPCMBuffer`, `AVAudioTime` from the new `stubs/AVFAudio.stub.php` (`src/AVFAudio.m`). `tests/{VideoOutput,AudioEngine}Test.php`; 38 passed on php@8.4, php@8.4-zts and zhp. The engine test plays silence with the main mixer at 0. `AVAudioPlayerNode` `scheduleBuffer…` waits on a typemap entry for `AVAudioNodeCompletionHandler`. [bindings](api/bindings.md)
