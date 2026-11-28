@@ -1,5 +1,9 @@
 # Log
 
+## 2026-11-28
+
+* **Version**: 0.11.3 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README and AGENTS; nothing else changed.
+
 ## 2026-11-27
 
 * `AVPlayer` `seekToTime:toleranceBefore:toleranceAfter:` (`seekToTimeToleranceBeforeToleranceAfter()`); `AVPlayerItemFailedToPlayToEndTimeNotification` and `AVPlayerItemFailedToPlayToEndTimeErrorKey`. Measured: with zero tolerances a seek to 0.95 s on the fixture reads 0.95 s back. `tests/PlaybackTest.php`; 40 passed, 2 skipped (probe builds only) on php@8.4 and php@8.4-zts. [bindings](api/bindings.md)
