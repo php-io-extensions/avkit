@@ -5,13 +5,13 @@
 
 1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.11.3. macOS only.
 
-A handle is one PHP object per native object, retained while PHP holds it. Requires ext-appkit 0.11.2: avkit's classes are appkit objects, `AVPlayerView` is an appkit `NSView`, and an `NSURL`, `NSError`, `CGSize` or `CFTypeRef` is appkit's `NSURL`, `NSError`, `NSSize` or `CFType`. An `NSException` becomes appkit's `AppKitException`.
+A handle is one PHP object per native object, retained while PHP holds it. Requires ext-appkit 0.11.3: avkit's classes are appkit objects, `AVPlayerView` is an appkit `NSView`, and an `NSURL`, `NSError`, `CGSize` or `CFTypeRef` is appkit's `NSURL`, `NSError`, `NSSize` or `CFType`. An `NSException` becomes appkit's `AppKitException`.
 
 ## Requirements
 
 - macOS
 - PHP 8.4, NTS or ZTS
-- ext-appkit 0.11.2, installed first (avkit compiles against its headers and loads after it)
+- ext-appkit 0.11.3, installed first (avkit compiles against its headers and loads after it)
 
 ## Install
 

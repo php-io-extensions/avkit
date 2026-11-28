@@ -2,7 +2,7 @@
 
 ## 2026-11-28
 
-* **Version**: 0.11.3 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README and AGENTS; nothing else changed.
+* **Version**: 0.11.3 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README, the bundle index and AGENTS; `ext-appkit` is `^0.11.3` in composer.json, the README and the build runbook; nothing else changed.
 
 ## 2026-11-27
 
