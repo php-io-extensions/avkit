@@ -2,6 +2,8 @@
 
 ## 2026-11-28
 
+* **Version**: 0.11.4 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README and AGENTS, for the `config.m4` fix below.
+* **Fix**: `config.m4` compiles into PHP beside appkit: it found appkit's header only in an installed PHP's include directory, empty in a php-src tree, so `--enable-appkit --enable-avkit` stopped at configure (venusian build's macOS runtime). It takes php-src's `ext/appkit` when there, and declares `PHP_ADD_EXTENSION_DEP([avkit], [appkit])`. Checked: php-src 8.4.28 compiled with both in, and the phpize install and suite on Homebrew 8.4 NTS and ZTS (40 passed, 2 skipped). [on appkit](architecture/appkit.md)
 * **Version**: 0.11.3 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README, the bundle index and AGENTS; `ext-appkit` is `^0.11.3` in composer.json, the README and the build runbook; nothing else changed.
 
 ## 2026-11-27

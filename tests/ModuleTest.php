@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 it('loads with its version', function () {
     expect(extension_loaded('avkit'))->toBeTrue()
-        ->and(phpversion('avkit'))->toBe('0.11.3');
+        ->and(phpversion('avkit'))->toBe('0.11.4');
 });
 
 it('requires appkit', function () {

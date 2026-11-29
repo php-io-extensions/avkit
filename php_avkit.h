@@ -4,7 +4,7 @@
 extern zend_module_entry avkit_module_entry;
 #define phpext_avkit_ptr &avkit_module_entry
 
-#define PHP_AVKIT_VERSION "0.11.3"
+#define PHP_AVKIT_VERSION "0.11.4"
 
 #if defined(ZTS) && defined(COMPILE_DL_AVKIT)
 ZEND_TSRMLS_CACHE_EXTERN()

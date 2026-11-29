@@ -20,8 +20,11 @@ if test "$PHP_AVKIT" != "no"; then
     AC_DEFINE([AVKIT_PROBES], [1], [Kept refusal sites can be turned off through env AVKIT_PROBE_OFF])
   fi
 
-  dnl avkit's classes are ext-appkit objects: it compiles against appkit's installed headers.
-  if test -n "$PHP_CONFIG"; then
+  dnl avkit's classes are ext-appkit objects: it compiles against appkit's headers, in php-src's
+  dnl ext/appkit when both are compiled into PHP, else where a phpize build's PHP installed them.
+  if test -f "$abs_srcdir/ext/appkit/php_appkit_api.h"; then
+    avkit_appkit_inc="$abs_srcdir/ext/appkit"
+  elif test -n "$PHP_CONFIG"; then
     avkit_appkit_inc="`$PHP_CONFIG --include-dir`/ext/appkit"
   else
     avkit_appkit_inc="$phpincludedir/ext/appkit"
@@ -34,6 +37,7 @@ if test "$PHP_AVKIT" != "no"; then
 
   dnl No C sources: every translation unit is Objective-C, compiled by the rules below.
   PHP_NEW_EXTENSION([avkit], [], [$ext_shared],, [-DZEND_ENABLE_STATIC_TSRMLS_CACHE=1])
+  PHP_ADD_EXTENSION_DEP([avkit], [appkit])
   PHP_ADD_BUILD_DIR([$ext_builddir/src])
 
   dnl PHP_ADD_SOURCES only knows .c/.s/.S/.cpp, so the .m rules are written the way
