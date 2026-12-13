@@ -105,22 +105,43 @@ final class AudioStreamBasicDescription
 /**
  * @not-serializable
  */
-final class CMSampleBuffer extends CFType
+final class CMSampleBuffer
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The CF object at $pointer (another extension's pointer()), trusted to be this class's native object; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
 }
 
 /**
  * @not-serializable
  */
-final class CMBlockBuffer extends CFType
+final class CMBlockBuffer
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The CF object at $pointer (another extension's pointer()), trusted to be this class's native object; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
 }
 
 /**
  * @not-serializable
  */
-class CMFormatDescription extends CFType
+class CMFormatDescription
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The CF object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its video or audio subclass by media type; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
 }
 
 /**

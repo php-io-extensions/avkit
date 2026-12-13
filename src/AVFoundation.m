@@ -21,18 +21,18 @@ void avkit_register_AVFoundation(int module_number)
 	avkit_ce_AVPlayerTimeControlStatus = register_class_AVPlayerTimeControlStatus();
 	avkit_ce_AVPlayerActionAtItemEnd = register_class_AVPlayerActionAtItemEnd();
 
-	AVKIT_MAP(AVPlayerItem, appkit_ce_NSObject);
-	AVKIT_MAP(AVPlayerItemOutput, appkit_ce_NSObject);
+	AVKIT_ROOT(AVPlayerItem);
+	AVKIT_ROOT(AVPlayerItemOutput);
 	AVKIT_MAP(AVPlayerItemVideoOutput, avkit_ce_AVPlayerItemOutput);
-	AVKIT_MAP(AVPlayer, appkit_ce_NSObject);
+	AVKIT_ROOT(AVPlayer);
 
 	avkit_ce_AVAssetReaderStatus = register_class_AVAssetReaderStatus();
-	AVKIT_MAP(AVAsset, appkit_ce_NSObject);
+	AVKIT_ROOT(AVAsset);
 	AVKIT_MAP(AVURLAsset, avkit_ce_AVAsset);
-	AVKIT_MAP(AVAssetTrack, appkit_ce_NSObject);
-	AVKIT_MAP(AVAssetReaderOutput, appkit_ce_NSObject);
+	AVKIT_ROOT(AVAssetTrack);
+	AVKIT_ROOT(AVAssetReaderOutput);
 	AVKIT_MAP(AVAssetReaderTrackOutput, avkit_ce_AVAssetReaderOutput);
-	AVKIT_MAP(AVAssetReader, appkit_ce_NSObject);
+	AVKIT_ROOT(AVAssetReader);
 }
 
 _Static_assert(AVAssetReaderStatusUnknown == 0 && AVAssetReaderStatusReading == 1 && AVAssetReaderStatusCompleted == 2
@@ -46,42 +46,54 @@ zend_class_entry *avkit_ce_AVAssetReaderOutput;
 zend_class_entry *avkit_ce_AVAssetReaderTrackOutput;
 zend_class_entry *avkit_ce_AVAssetReader;
 
-static void avkit_return_objects(zval *rv, NSArray *objects)
+AVKIT_HANDLE_METHODS(AVAsset)
+AVKIT_HANDLE_METHODS(AVAssetTrack)
+AVKIT_HANDLE_METHODS(AVAssetReaderOutput)
+AVKIT_HANDLE_METHODS(AVAssetReader)
+AVKIT_HANDLE_METHODS(AVPlayerItem)
+AVKIT_HANDLE_METHODS(AVPlayerItemOutput)
+AVKIT_HANDLE_METHODS(AVPlayer)
+
+static void avkit_return_objects(zval *rv, NSArray *objects, zend_class_entry *ce)
 {
 	array_init(rv);
 	for (id object in objects) {
 		zval boxed;
-		appkit_box_objc(&boxed, object);
+		avkit_box_objc(&boxed, object, ce);
 		add_next_index_zval(rv, &boxed);
 	}
 }
 
 /* AVAsset */
 ANY_METHOD(AVAsset, duration, PARSE_NONE, avkit_cmtime_new(return_value, [SELF(AVAsset) duration]);)
-ANY_METHOD(AVAsset, tracks, PARSE_NONE, avkit_return_objects(return_value, [SELF(AVAsset) tracks]);)
-ANY_METHOD(AVAsset, tracksWithMediaType, PARSE_STR, avkit_return_objects(return_value, [SELF(AVAsset) tracksWithMediaType:appkit_nsstring(v)]);)
+ANY_METHOD(AVAsset, tracks, PARSE_NONE, avkit_return_objects(return_value, [SELF(AVAsset) tracks], avkit_ce_AVAssetTrack);)
+ANY_METHOD(AVAsset, tracksWithMediaType, PARSE_STR, avkit_return_objects(return_value, [SELF(AVAsset) tracksWithMediaType:avkit_nsstring(v)], avkit_ce_AVAssetTrack);)
 
 /* AVURLAsset */
 ZEND_METHOD(AVURLAsset, URLAssetWithURLOptions)
 {
-	zend_object *url;
+	zend_string *url;
 	HashTable *options = NULL;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(url, appkit_ce_NSURL)
+		Z_PARAM_STR(url)
 		Z_PARAM_ARRAY_HT_OR_NULL(options)
 	ZEND_PARSE_PARAMETERS_END();
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
+		NSURL *made = avkit_url_from(url, 1);
 		NSDictionary *dictionary = nil;
 
-		if (options != NULL && (dictionary = appkit_nsdictionary(options, 2)) == nil) {
+		if (made == nil) {
 			RETURN_THROWS();
 		}
-		appkit_box_objc(return_value, [CALLED URLAssetWithURL:(NSURL *) APPKIT_ID(url) options:dictionary]);
-	APPKIT_END
+		if (options != NULL && (dictionary = avkit_nsdictionary(options, 2)) == nil) {
+			RETURN_THROWS();
+		}
+		avkit_box_objc(return_value, [CALLED URLAssetWithURL:made options:dictionary], CALLED_CE);
+	AVKIT_END
 }
-ANY_OBJ_GET(AVURLAsset, AVURLAsset, URL, URL)
+ANY_METHOD(AVURLAsset, URL, PARSE_NONE, RETURN_STR(avkit_zend_string((CFStringRef) [[SELF(AVURLAsset) URL] absoluteString]));)
 
 /* AVAssetTrack */
 ANY_LONG_GET(AVAssetTrack, AVAssetTrack, trackID, trackID)
@@ -93,14 +105,14 @@ ZEND_METHOD(AVAssetTrack, formatDescriptions)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		array_init(return_value);
 		for (id desc in [SELF(AVAssetTrack) formatDescriptions]) {
 			zval boxed;
 			avkit_box_format_description(&boxed, (CMFormatDescriptionRef) desc);
 			add_next_index_zval(return_value, &boxed);
 		}
-	APPKIT_END
+	AVKIT_END
 }
 
 /* AVAssetReaderOutput */
@@ -111,14 +123,14 @@ ZEND_METHOD(AVAssetReaderOutput, copyNextSampleBuffer)
 {
 	ZEND_PARSE_PARAMETERS_NONE();
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		CMSampleBufferRef sample = [SELF(AVAssetReaderOutput) copyNextSampleBuffer];
 
-		appkit_box_cf_as(return_value, sample, avkit_ce_CMSampleBuffer);
+		avkit_box_cf(return_value, sample, avkit_ce_CMSampleBuffer);
 		if (sample != NULL) {
 			CFRelease(sample);
 		}
-	APPKIT_END
+	AVKIT_END
 }
 
 /* AVAssetReaderTrackOutput */
@@ -132,16 +144,16 @@ ZEND_METHOD(AVAssetReaderTrackOutput, assetReaderTrackOutputWithTrackOutputSetti
 		Z_PARAM_ARRAY_HT_OR_NULL(settings)
 	ZEND_PARSE_PARAMETERS_END();
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		NSDictionary *dictionary = nil;
 
-		if (settings != NULL && (dictionary = appkit_nsdictionary(settings, 2)) == nil) {
+		if (settings != NULL && (dictionary = avkit_nsdictionary(settings, 2)) == nil) {
 			RETURN_THROWS();
 		}
-		appkit_box_objc(return_value, [CALLED assetReaderTrackOutputWithTrack:(AVAssetTrack *) APPKIT_ID(track) outputSettings:dictionary]);
-	APPKIT_END
+		avkit_box_objc(return_value, [CALLED assetReaderTrackOutputWithTrack:(AVAssetTrack *) AVKIT_ID(track) outputSettings:dictionary], CALLED_CE);
+	AVKIT_END
 }
-ANY_OBJ_GET(AVAssetReaderTrackOutput, AVAssetReaderTrackOutput, track, track)
+ANY_OBJ_GET(AVAssetReaderTrackOutput, AVAssetReaderTrackOutput, track, track, avkit_ce_AVAssetTrack)
 
 /* AVAssetReader */
 ZEND_METHOD(AVAssetReader, assetReaderWithAssetError)
@@ -155,20 +167,16 @@ ZEND_METHOD(AVAssetReader, assetReaderWithAssetError)
 		Z_PARAM_ZVAL(error_ref)
 	ZEND_PARSE_PARAMETERS_END();
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		NSError *error = nil;
 
-		appkit_box_objc(return_value, [CALLED assetReaderWithAsset:(AVAsset *) APPKIT_ID(asset) error:&error]);
-		if (error_ref != NULL) {
-			zval boxed;
-			appkit_box_objc(&boxed, error);
-			ZEND_TRY_ASSIGN_REF_TMP(error_ref, &boxed);
-		}
-	APPKIT_END
+		avkit_box_objc(return_value, [CALLED assetReaderWithAsset:(AVAsset *) AVKIT_ID(asset) error:&error], CALLED_CE);
+		avkit_nserror_out(error_ref, error);
+	AVKIT_END
 }
-ANY_OBJ_GET(AVAssetReader, AVAssetReader, asset, asset)
+ANY_OBJ_GET(AVAssetReader, AVAssetReader, asset, asset, avkit_ce_AVAsset)
 ANY_ENUM_GET(AVAssetReader, AVAssetReader, status, status, avkit_ce_AVAssetReaderStatus, false)
-ANY_OBJ_GET(AVAssetReader, AVAssetReader, error, error)
+ANY_METHOD(AVAssetReader, error, PARSE_NONE, avkit_nserror_new(return_value, [SELF(AVAssetReader) error]);)
 ANY_METHOD(AVAssetReader, timeRange, PARSE_NONE, avkit_cmtimerange_new(return_value, [SELF(AVAssetReader) timeRange]);)
 ZEND_METHOD(AVAssetReader, setTimeRange)
 {
@@ -182,21 +190,37 @@ ZEND_METHOD(AVAssetReader, setTimeRange)
 		RETURN_THROWS();
 	}
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		[SELF(AVAssetReader) setTimeRange:range];
-	APPKIT_END
+	AVKIT_END
 }
-ANY_METHOD(AVAssetReader, canAddOutput, PARSE_OBJ(avkit_ce_AVAssetReaderOutput), RETURN_BOOL([SELF(AVAssetReader) canAddOutput:(AVAssetReaderOutput *) APPKIT_ID(v)]);)
+ANY_METHOD(AVAssetReader, canAddOutput, PARSE_OBJ(avkit_ce_AVAssetReaderOutput), RETURN_BOOL([SELF(AVAssetReader) canAddOutput:(AVAssetReaderOutput *) AVKIT_ID(v)]);)
 ANY_OBJ_SET(AVAssetReader, AVAssetReader, addOutput, addOutput, avkit_ce_AVAssetReaderOutput, AVAssetReaderOutput *)
 ANY_METHOD(AVAssetReader, startReading, PARSE_NONE, RETURN_BOOL([SELF(AVAssetReader) startReading]);)
 ANY_VOID_METHOD(AVAssetReader, AVAssetReader, cancelReading, cancelReading)
 
 /* AVPlayerItem */
-ANY_METHOD(AVPlayerItem, playerItemWithURL, PARSE_OBJ(appkit_ce_NSURL), appkit_box_objc(return_value, [CALLED playerItemWithURL:(NSURL *) APPKIT_ID(v)]);)
+ZEND_METHOD(AVPlayerItem, playerItemWithURL)
+{
+	zend_string *url;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(url)
+	ZEND_PARSE_PARAMETERS_END();
+
+	AVKIT_BEGIN
+		NSURL *made = avkit_url_from(url, 1);
+
+		if (made == nil) {
+			RETURN_THROWS();
+		}
+		avkit_box_objc(return_value, [CALLED playerItemWithURL:made], CALLED_CE);
+	AVKIT_END
+}
 ANY_ENUM_GET(AVPlayerItem, AVPlayerItem, status, status, avkit_ce_AVPlayerItemStatus, false)
 ANY_METHOD(AVPlayerItem, duration, PARSE_NONE, avkit_cmtime_new(return_value, [SELF(AVPlayerItem) duration]);)
-ANY_OBJ_GET(AVPlayerItem, AVPlayerItem, error, error)
-ANY_METHOD(AVPlayerItem, outputs, PARSE_NONE, avkit_return_objects(return_value, [SELF(AVPlayerItem) outputs]);)
+ANY_METHOD(AVPlayerItem, error, PARSE_NONE, avkit_nserror_new(return_value, [SELF(AVPlayerItem) error]);)
+ANY_METHOD(AVPlayerItem, outputs, PARSE_NONE, avkit_return_objects(return_value, [SELF(AVPlayerItem) outputs], avkit_ce_AVPlayerItemOutput);)
 ANY_OBJ_SET(AVPlayerItem, AVPlayerItem, addOutput, addOutput, avkit_ce_AVPlayerItemOutput, AVPlayerItemOutput *)
 ANY_OBJ_SET(AVPlayerItem, AVPlayerItem, removeOutput, removeOutput, avkit_ce_AVPlayerItemOutput, AVPlayerItemOutput *)
 
@@ -215,18 +239,17 @@ static void avkit_video_output_init(INTERNAL_FUNCTION_PARAMETERS, bool settings)
 		Z_PARAM_ARRAY_HT_OR_NULL(options)
 	ZEND_PARSE_PARAMETERS_END();
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		NSDictionary *dictionary = nil;
 
-		if (options != NULL && (dictionary = appkit_nsdictionary(options, 1)) == nil) {
+		if (options != NULL && (dictionary = avkit_nsdictionary(options, 1)) == nil) {
 			RETURN_THROWS();
 		}
 		AVPlayerItemVideoOutput *made = settings
 			? [[CALLED alloc] initWithOutputSettings:dictionary]
 			: [[CALLED alloc] initWithPixelBufferAttributes:dictionary];
-		appkit_box_objc(return_value, made);
-		[made release];
-	APPKIT_END
+		avkit_box_objc_owned(return_value, made, CALLED_CE);
+	AVKIT_END
 }
 ZEND_METHOD(AVPlayerItemVideoOutput, initWithPixelBufferAttributes) { avkit_video_output_init(INTERNAL_FUNCTION_PARAM_PASSTHRU, false); }
 ZEND_METHOD(AVPlayerItemVideoOutput, initWithOutputSettings) { avkit_video_output_init(INTERNAL_FUNCTION_PARAM_PASSTHRU, true); }
@@ -242,9 +265,9 @@ ZEND_METHOD(AVPlayerItemVideoOutput, hasNewPixelBufferForItemTime)
 		RETURN_THROWS();
 	}
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		RETVAL_BOOL([SELF(AVPlayerItemVideoOutput) hasNewPixelBufferForItemTime:value]);
-	APPKIT_END
+	AVKIT_END
 }
 ZEND_METHOD(AVPlayerItemVideoOutput, copyPixelBufferForItemTimeItemTimeForDisplay)
 {
@@ -261,7 +284,7 @@ ZEND_METHOD(AVPlayerItemVideoOutput, copyPixelBufferForItemTimeItemTimeForDispla
 		RETURN_THROWS();
 	}
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		CMTime display = kCMTimeInvalid;
 		CVPixelBufferRef pixels = [SELF(AVPlayerItemVideoOutput) copyPixelBufferForItemTime:value itemTimeForDisplay:&display];
 
@@ -274,11 +297,11 @@ ZEND_METHOD(AVPlayerItemVideoOutput, copyPixelBufferForItemTimeItemTimeForDispla
 			avkit_cmtime_new(&boxed, display);
 			ZEND_TRY_ASSIGN_REF_TMP(display_ref, &boxed);
 		}
-	APPKIT_END
+	AVKIT_END
 }
 
 /* AVPlayer */
-ANY_METHOD(AVPlayer, playerWithPlayerItem, PARSE_OBJ_OR_NULL(avkit_ce_AVPlayerItem), appkit_box_objc(return_value, [CALLED playerWithPlayerItem:(AVPlayerItem *) OPTIONAL_ID(v)]);)
+ANY_METHOD(AVPlayer, playerWithPlayerItem, PARSE_OBJ_OR_NULL(avkit_ce_AVPlayerItem), avkit_box_objc(return_value, [CALLED playerWithPlayerItem:(AVPlayerItem *) OPTIONAL_ID(v)], CALLED_CE);)
 ANY_VOID_METHOD(AVPlayer, AVPlayer, play, play)
 ANY_VOID_METHOD(AVPlayer, AVPlayer, pause, pause)
 ANY_DOUBLE_GET(AVPlayer, AVPlayer, rate, rate)
@@ -296,9 +319,9 @@ ZEND_METHOD(AVPlayer, seekToTime)
 		RETURN_THROWS();
 	}
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		[SELF(AVPlayer) seekToTime:value];
-	APPKIT_END
+	AVKIT_END
 }
 ZEND_METHOD(AVPlayer, seekToTimeToleranceBeforeToleranceAfter)
 {
@@ -314,9 +337,9 @@ ZEND_METHOD(AVPlayer, seekToTimeToleranceBeforeToleranceAfter)
 		RETURN_THROWS();
 	}
 
-	APPKIT_BEGIN
+	AVKIT_BEGIN
 		[SELF(AVPlayer) seekToTime:value toleranceBefore:tolerance_before toleranceAfter:tolerance_after];
-	APPKIT_END
+	AVKIT_END
 }
 ANY_BOOL_GET(AVPlayer, AVPlayer, isMuted, isMuted)
 ANY_BOOL_SET(AVPlayer, AVPlayer, setMuted, setMuted)
@@ -325,5 +348,5 @@ ANY_METHOD(AVPlayer, setVolume, PARSE_DOUBLE, [SELF(AVPlayer) setVolume:(float) 
 ANY_ENUM_GET(AVPlayer, AVPlayer, timeControlStatus, timeControlStatus, avkit_ce_AVPlayerTimeControlStatus, false)
 ANY_ENUM_GET(AVPlayer, AVPlayer, actionAtItemEnd, actionAtItemEnd, avkit_ce_AVPlayerActionAtItemEnd, false)
 ANY_ENUM_SET(AVPlayer, AVPlayer, setActionAtItemEnd, setActionAtItemEnd, avkit_ce_AVPlayerActionAtItemEnd, AVPlayerActionAtItemEnd)
-ANY_OBJ_GET(AVPlayer, AVPlayer, currentItem, currentItem)
+ANY_OBJ_GET(AVPlayer, AVPlayer, currentItem, currentItem, avkit_ce_AVPlayerItem)
 ANY_OBJ_SET_OR_NULL(AVPlayer, AVPlayer, replaceCurrentItemWithPlayerItem, replaceCurrentItemWithPlayerItem, avkit_ce_AVPlayerItem, AVPlayerItem *)

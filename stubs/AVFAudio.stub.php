@@ -32,8 +32,16 @@ enum AVAudioCommonFormat: int
 /**
  * @not-serializable
  */
-class AVAudioFormat extends NSObject
+class AVAudioFormat
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public static function initStandardFormatWithSampleRateChannels(float $sampleRate, int $channels): ?static {}
 
     public static function initWithCommonFormatSampleRateChannelsInterleaved(AVAudioCommonFormat $format, float $sampleRate, int $channels, bool $interleaved): ?static {}
@@ -58,8 +66,16 @@ class AVAudioFormat extends NSObject
 /**
  * @not-serializable
  */
-class AVAudioBuffer extends NSObject
+class AVAudioBuffer
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public function format(): AVAudioFormat {}
 }
 
@@ -91,8 +107,16 @@ class AVAudioPCMBuffer extends AVAudioBuffer
 /**
  * @not-serializable
  */
-class AVAudioTime extends NSObject
+class AVAudioTime
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public static function timeWithHostTime(int $hostTime): static {}
 
     public static function timeWithSampleTimeAtRate(int $sampleTime, float $sampleRate): static {}
@@ -119,8 +143,16 @@ class AVAudioTime extends NSObject
 /**
  * @not-serializable
  */
-class AVAudioNode extends NSObject
+class AVAudioNode
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public function reset(): void {}
 
     public function inputFormatForBus(int $bus): AVAudioFormat {}
@@ -212,8 +244,16 @@ class AVAudioPlayerNode extends AVAudioNode
 /**
  * @not-serializable
  */
-class AVAudioEngine extends NSObject
+class AVAudioEngine
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public static function init(): static {}
 
     public function attachNode(AVAudioNode $node): void {}
@@ -234,7 +274,8 @@ class AVAudioEngine extends NSObject
 
     public function prepare(): void {}
 
-    public function startAndReturnError(?NSError &$outError = null): bool {}
+    /** $outError receives the NSError as ['domain', 'code', 'localizedDescription'], or null. */
+    public function startAndReturnError(?array &$outError = null): bool {}
 
     public function pause(): void {}
 

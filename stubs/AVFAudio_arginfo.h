@@ -1,5 +1,15 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 9d54cc31d25185693eeede99ceaa23a98a431d5f */
+ * Stub hash: a0620eb69f6fd17d33843791efd56b0b54eed8f2 */
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_AVAudioFormat___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioFormat_pointer, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioFormat_fromPointer, 0, 1, IS_STATIC, 1)
+	ZEND_ARG_TYPE_INFO(0, pointer, IS_LONG, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioFormat_initStandardFormatWithSampleRateChannels, 0, 2, IS_STATIC, 1)
 	ZEND_ARG_TYPE_INFO(0, sampleRate, IS_DOUBLE, 0)
@@ -23,8 +33,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_AVAudioFormat_commonFormat, 0, 0, AVAudioCommonFormat, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioFormat_channelCount, 0, 0, IS_LONG, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_AVAudioFormat_channelCount arginfo_class_AVAudioFormat_pointer
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioFormat_sampleRate, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
@@ -37,6 +46,12 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_AVAudioFormat_formatDescription, 0, 0, CMAudioFormatDescription, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_AVAudioBuffer___construct arginfo_class_AVAudioFormat___construct
+
+#define arginfo_class_AVAudioBuffer_pointer arginfo_class_AVAudioFormat_pointer
+
+#define arginfo_class_AVAudioBuffer_fromPointer arginfo_class_AVAudioFormat_fromPointer
+
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_AVAudioBuffer_format, 0, 0, AVAudioFormat, 0)
 ZEND_END_ARG_INFO()
 
@@ -45,15 +60,15 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioPCMBuffer_initWithP
 	ZEND_ARG_TYPE_INFO(0, frameCapacity, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_AVAudioPCMBuffer_frameCapacity arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioPCMBuffer_frameCapacity arginfo_class_AVAudioFormat_pointer
 
-#define arginfo_class_AVAudioPCMBuffer_frameLength arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioPCMBuffer_frameLength arginfo_class_AVAudioFormat_pointer
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioPCMBuffer_setFrameLength, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, frameLength, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_AVAudioPCMBuffer_stride arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioPCMBuffer_stride arginfo_class_AVAudioFormat_pointer
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioPCMBuffer_floatChannelData, 0, 0, IS_ARRAY, 1)
 ZEND_END_ARG_INFO()
@@ -61,6 +76,12 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_AVAudioPCMBuffer_int16ChannelData arginfo_class_AVAudioPCMBuffer_floatChannelData
 
 #define arginfo_class_AVAudioPCMBuffer_int32ChannelData arginfo_class_AVAudioPCMBuffer_floatChannelData
+
+#define arginfo_class_AVAudioTime___construct arginfo_class_AVAudioFormat___construct
+
+#define arginfo_class_AVAudioTime_pointer arginfo_class_AVAudioFormat_pointer
+
+#define arginfo_class_AVAudioTime_fromPointer arginfo_class_AVAudioFormat_fromPointer
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioTime_timeWithHostTime, 0, 1, IS_STATIC, 0)
 	ZEND_ARG_TYPE_INFO(0, hostTime, IS_LONG, 0)
@@ -91,13 +112,19 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_AVAudioTime_isHostTimeValid arginfo_class_AVAudioFormat_isStandard
 
-#define arginfo_class_AVAudioTime_hostTime arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioTime_hostTime arginfo_class_AVAudioFormat_pointer
 
 #define arginfo_class_AVAudioTime_isSampleTimeValid arginfo_class_AVAudioFormat_isStandard
 
-#define arginfo_class_AVAudioTime_sampleTime arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioTime_sampleTime arginfo_class_AVAudioFormat_pointer
 
 #define arginfo_class_AVAudioTime_sampleRate arginfo_class_AVAudioFormat_sampleRate
+
+#define arginfo_class_AVAudioNode___construct arginfo_class_AVAudioFormat___construct
+
+#define arginfo_class_AVAudioNode_pointer arginfo_class_AVAudioFormat_pointer
+
+#define arginfo_class_AVAudioNode_fromPointer arginfo_class_AVAudioFormat_fromPointer
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioNode_reset, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
@@ -111,9 +138,9 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_AVAudioNode_engine, 0, 0, AVAudioEngine, 1)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_AVAudioNode_numberOfInputs arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioNode_numberOfInputs arginfo_class_AVAudioFormat_pointer
 
-#define arginfo_class_AVAudioNode_numberOfOutputs arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioNode_numberOfOutputs arginfo_class_AVAudioFormat_pointer
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_AVAudioNode_lastRenderTime, 0, 0, AVAudioTime, 1)
 ZEND_END_ARG_INFO()
@@ -133,7 +160,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioMixerNode_setOutput
 	ZEND_ARG_TYPE_INFO(0, outputVolume, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_AVAudioMixerNode_nextAvailableInputBus arginfo_class_AVAudioFormat_channelCount
+#define arginfo_class_AVAudioMixerNode_nextAvailableInputBus arginfo_class_AVAudioFormat_pointer
 
 #define arginfo_class_AVAudioMixerNode_volume arginfo_class_AVAudioFormat_sampleRate
 
@@ -181,6 +208,12 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_AVAudioPlayerNode_setPan arginfo_class_AVAudioMixerNode_setPan
 
+#define arginfo_class_AVAudioEngine___construct arginfo_class_AVAudioFormat___construct
+
+#define arginfo_class_AVAudioEngine_pointer arginfo_class_AVAudioFormat_pointer
+
+#define arginfo_class_AVAudioEngine_fromPointer arginfo_class_AVAudioFormat_fromPointer
+
 #define arginfo_class_AVAudioEngine_init arginfo_class_AVAudioMixerNode_init
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioEngine_attachNode, 0, 1, IS_VOID, 0)
@@ -217,7 +250,7 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_AVAudioEngine_prepare arginfo_class_AVAudioNode_reset
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioEngine_startAndReturnError, 0, 0, _IS_BOOL, 0)
-	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(1, outError, NSError, 1, "null")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(1, outError, IS_ARRAY, 1, "null")
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_AVAudioEngine_pause arginfo_class_AVAudioNode_reset
@@ -240,6 +273,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_AVAudioEngine_setAutoShutd
 	ZEND_ARG_TYPE_INFO(0, autoShutdownEnabled, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_METHOD(AVAudioFormat, __construct);
+ZEND_METHOD(AVAudioFormat, pointer);
+ZEND_METHOD(AVAudioFormat, fromPointer);
 ZEND_METHOD(AVAudioFormat, initStandardFormatWithSampleRateChannels);
 ZEND_METHOD(AVAudioFormat, initWithCommonFormatSampleRateChannelsInterleaved);
 ZEND_METHOD(AVAudioFormat, initWithCMAudioFormatDescription);
@@ -250,6 +286,9 @@ ZEND_METHOD(AVAudioFormat, sampleRate);
 ZEND_METHOD(AVAudioFormat, isInterleaved);
 ZEND_METHOD(AVAudioFormat, streamDescription);
 ZEND_METHOD(AVAudioFormat, formatDescription);
+ZEND_METHOD(AVAudioBuffer, __construct);
+ZEND_METHOD(AVAudioBuffer, pointer);
+ZEND_METHOD(AVAudioBuffer, fromPointer);
 ZEND_METHOD(AVAudioBuffer, format);
 ZEND_METHOD(AVAudioPCMBuffer, initWithPCMFormatFrameCapacity);
 ZEND_METHOD(AVAudioPCMBuffer, frameCapacity);
@@ -259,6 +298,9 @@ ZEND_METHOD(AVAudioPCMBuffer, stride);
 ZEND_METHOD(AVAudioPCMBuffer, floatChannelData);
 ZEND_METHOD(AVAudioPCMBuffer, int16ChannelData);
 ZEND_METHOD(AVAudioPCMBuffer, int32ChannelData);
+ZEND_METHOD(AVAudioTime, __construct);
+ZEND_METHOD(AVAudioTime, pointer);
+ZEND_METHOD(AVAudioTime, fromPointer);
 ZEND_METHOD(AVAudioTime, timeWithHostTime);
 ZEND_METHOD(AVAudioTime, timeWithSampleTimeAtRate);
 ZEND_METHOD(AVAudioTime, timeWithHostTimeSampleTimeAtRate);
@@ -270,6 +312,9 @@ ZEND_METHOD(AVAudioTime, hostTime);
 ZEND_METHOD(AVAudioTime, isSampleTimeValid);
 ZEND_METHOD(AVAudioTime, sampleTime);
 ZEND_METHOD(AVAudioTime, sampleRate);
+ZEND_METHOD(AVAudioNode, __construct);
+ZEND_METHOD(AVAudioNode, pointer);
+ZEND_METHOD(AVAudioNode, fromPointer);
 ZEND_METHOD(AVAudioNode, reset);
 ZEND_METHOD(AVAudioNode, inputFormatForBus);
 ZEND_METHOD(AVAudioNode, outputFormatForBus);
@@ -301,6 +346,9 @@ ZEND_METHOD(AVAudioPlayerNode, volume);
 ZEND_METHOD(AVAudioPlayerNode, setVolume);
 ZEND_METHOD(AVAudioPlayerNode, pan);
 ZEND_METHOD(AVAudioPlayerNode, setPan);
+ZEND_METHOD(AVAudioEngine, __construct);
+ZEND_METHOD(AVAudioEngine, pointer);
+ZEND_METHOD(AVAudioEngine, fromPointer);
 ZEND_METHOD(AVAudioEngine, init);
 ZEND_METHOD(AVAudioEngine, attachNode);
 ZEND_METHOD(AVAudioEngine, detachNode);
@@ -322,6 +370,9 @@ ZEND_METHOD(AVAudioEngine, isAutoShutdownEnabled);
 ZEND_METHOD(AVAudioEngine, setAutoShutdownEnabled);
 
 static const zend_function_entry class_AVAudioFormat_methods[] = {
+	ZEND_ME(AVAudioFormat, __construct, arginfo_class_AVAudioFormat___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(AVAudioFormat, pointer, arginfo_class_AVAudioFormat_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(AVAudioFormat, fromPointer, arginfo_class_AVAudioFormat_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioFormat, initStandardFormatWithSampleRateChannels, arginfo_class_AVAudioFormat_initStandardFormatWithSampleRateChannels, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioFormat, initWithCommonFormatSampleRateChannelsInterleaved, arginfo_class_AVAudioFormat_initWithCommonFormatSampleRateChannelsInterleaved, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioFormat, initWithCMAudioFormatDescription, arginfo_class_AVAudioFormat_initWithCMAudioFormatDescription, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -336,6 +387,9 @@ static const zend_function_entry class_AVAudioFormat_methods[] = {
 };
 
 static const zend_function_entry class_AVAudioBuffer_methods[] = {
+	ZEND_ME(AVAudioBuffer, __construct, arginfo_class_AVAudioBuffer___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(AVAudioBuffer, pointer, arginfo_class_AVAudioBuffer_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(AVAudioBuffer, fromPointer, arginfo_class_AVAudioBuffer_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioBuffer, format, arginfo_class_AVAudioBuffer_format, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
@@ -353,6 +407,9 @@ static const zend_function_entry class_AVAudioPCMBuffer_methods[] = {
 };
 
 static const zend_function_entry class_AVAudioTime_methods[] = {
+	ZEND_ME(AVAudioTime, __construct, arginfo_class_AVAudioTime___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(AVAudioTime, pointer, arginfo_class_AVAudioTime_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(AVAudioTime, fromPointer, arginfo_class_AVAudioTime_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioTime, timeWithHostTime, arginfo_class_AVAudioTime_timeWithHostTime, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioTime, timeWithSampleTimeAtRate, arginfo_class_AVAudioTime_timeWithSampleTimeAtRate, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioTime, timeWithHostTimeSampleTimeAtRate, arginfo_class_AVAudioTime_timeWithHostTimeSampleTimeAtRate, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
@@ -368,6 +425,9 @@ static const zend_function_entry class_AVAudioTime_methods[] = {
 };
 
 static const zend_function_entry class_AVAudioNode_methods[] = {
+	ZEND_ME(AVAudioNode, __construct, arginfo_class_AVAudioNode___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(AVAudioNode, pointer, arginfo_class_AVAudioNode_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(AVAudioNode, fromPointer, arginfo_class_AVAudioNode_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioNode, reset, arginfo_class_AVAudioNode_reset, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVAudioNode, inputFormatForBus, arginfo_class_AVAudioNode_inputFormatForBus, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVAudioNode, outputFormatForBus, arginfo_class_AVAudioNode_outputFormatForBus, ZEND_ACC_PUBLIC)
@@ -415,6 +475,9 @@ static const zend_function_entry class_AVAudioPlayerNode_methods[] = {
 };
 
 static const zend_function_entry class_AVAudioEngine_methods[] = {
+	ZEND_ME(AVAudioEngine, __construct, arginfo_class_AVAudioEngine___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(AVAudioEngine, pointer, arginfo_class_AVAudioEngine_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(AVAudioEngine, fromPointer, arginfo_class_AVAudioEngine_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioEngine, init, arginfo_class_AVAudioEngine_init, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(AVAudioEngine, attachNode, arginfo_class_AVAudioEngine_attachNode, ZEND_ACC_PUBLIC)
 	ZEND_ME(AVAudioEngine, detachNode, arginfo_class_AVAudioEngine_detachNode, ZEND_ACC_PUBLIC)
@@ -471,22 +534,22 @@ static zend_class_entry *register_class_AVAudioCommonFormat(void)
 	return class_entry;
 }
 
-static zend_class_entry *register_class_AVAudioFormat(zend_class_entry *class_entry_NSObject)
+static zend_class_entry *register_class_AVAudioFormat(void)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "AVAudioFormat", class_AVAudioFormat_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }
 
-static zend_class_entry *register_class_AVAudioBuffer(zend_class_entry *class_entry_NSObject)
+static zend_class_entry *register_class_AVAudioBuffer(void)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "AVAudioBuffer", class_AVAudioBuffer_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }
@@ -501,22 +564,22 @@ static zend_class_entry *register_class_AVAudioPCMBuffer(zend_class_entry *class
 	return class_entry;
 }
 
-static zend_class_entry *register_class_AVAudioTime(zend_class_entry *class_entry_NSObject)
+static zend_class_entry *register_class_AVAudioTime(void)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "AVAudioTime", class_AVAudioTime_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }
 
-static zend_class_entry *register_class_AVAudioNode(zend_class_entry *class_entry_NSObject)
+static zend_class_entry *register_class_AVAudioNode(void)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "AVAudioNode", class_AVAudioNode_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }
@@ -561,12 +624,12 @@ static zend_class_entry *register_class_AVAudioPlayerNode(zend_class_entry *clas
 	return class_entry;
 }
 
-static zend_class_entry *register_class_AVAudioEngine(zend_class_entry *class_entry_NSObject)
+static zend_class_entry *register_class_AVAudioEngine(void)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "AVAudioEngine", class_AVAudioEngine_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_NSObject, ZEND_ACC_NOT_SERIALIZABLE);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

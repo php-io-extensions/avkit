@@ -11,23 +11,20 @@ it('registers the playback classes, CMTime and its functions itself', function (
         AVPlayerTimeControlStatus::class, AVPlayerActionAtItemEnd::class, AVPlayerViewControlsStyle::class] as $class) {
         expect((new ReflectionClass($class))->getExtensionName())->toBe('avkit');
     }
-    expect((new ReflectionFunction('CMTimeMake'))->getExtensionName())->toBe('avkit')
-        ->and((new ReflectionClass(NSURL::class))->getExtensionName())->toBe('appkit')
-        ->and(is_subclass_of(AVPlayerView::class, NSView::class))->toBeTrue()
-        ->and(is_subclass_of(AVPlayer::class, NSObject::class))->toBeTrue();
+    expect((new ReflectionFunction('CMTimeMake'))->getExtensionName())->toBe('avkit');
 });
 
 it('plays a clip to its end and reports failure for a missing file', function (): void {
-    $url = NSURL::fileURLWithPath(videoFixture());
-    $item = AVPlayerItem::playerItemWithURL($url);
+    $item = AVPlayerItem::playerItemWithURL(fileURL(videoFixture()));
     $player = AVPlayer::playerWithPlayerItem($item);
-    $view = AVPlayerView::initWithFrame(new NSRect(0, 0, 64, 64));
+    $view = AVPlayerView::initWithFrame([0, 0, 64, 64]);
     $view->setPlayer($player);
     $view->setControlsStyle(AVPlayerViewControlsStyle::NONE);
     $player->setMuted(true);
     $ended = 0;
     expect($item->duration()->flags & kCMTimeFlags_Indefinite)->toBe(kCMTimeFlags_Indefinite);
-    $token = NSNotificationCenter::defaultCenter()->addObserverForNameObjectQueueUsingBlock(AVPlayerItemDidPlayToEndTimeNotification, $item, NSOperationQueue::mainQueue(), function () use (&$ended): void {
+    // The notification's object is the item, handed to ext-appkit by address.
+    $token = NSNotificationCenter::defaultCenter()->addObserverForNameObjectQueueUsingBlock(AVPlayerItemDidPlayToEndTimeNotification, NSObject::fromPointer($item->pointer()), NSOperationQueue::mainQueue(), function () use (&$ended): void {
         $ended++;
     });
 
@@ -55,27 +52,27 @@ it('plays a clip to its end and reports failure for a missing file', function ()
     $player->pause();
     expect($player->rate())->toBe(0.0);
 
-    $bad = AVPlayerItem::playerItemWithURL(NSURL::fileURLWithPath('/nope/clip.mp4'));
+    $bad = AVPlayerItem::playerItemWithURL(fileURL('/nope/clip.mp4'));
     $player->replaceCurrentItemWithPlayerItem($bad);
     pumpUntil($this->app, fn () => $bad->status() !== AVPlayerItemStatus::UNKNOWN, 5.0);
     expect($bad->status())->toBe(AVPlayerItemStatus::FAILED)
-        ->and($bad->error())->toBeInstanceOf(NSError::class)
-        ->and($bad->error()->domain())->toBe('AVFoundationErrorDomain');
+        ->and($bad->error())->toBeArray()
+        ->and($bad->error()['domain'])->toBe('AVFoundationErrorDomain');
 
     $view->setPlayer(null);
     expect($view->player())->toBeNull();
 });
 
-it('comes back from appkit as itself and outlives its superview', function (): void {
+it('goes into an appkit view by address, comes back as itself and outlives its superview', function (): void {
     $parent = NSView::initWithFrame(new NSRect(0, 0, 64, 64));
-    $view = AVPlayerView::initWithFrame(new NSRect(0, 0, 32, 32));
-    $parent->addSubview($view);
+    $view = AVPlayerView::initWithFrame([0, 0, 32, 32]);
+    $parent->addSubview(NSView::fromPointer($view->pointer()));
 
     $back = $parent->subviews()[0];
-    expect($back)->toBeInstanceOf(AVPlayerView::class)
-        ->and($back)->toBe($view);
+    expect($back->pointer())->toBe($view->pointer())
+        ->and(AVPlayerView::fromPointer($back->pointer()))->toBe($view);
 
-    $view->removeFromSuperview();
+    $back->removeFromSuperview();
     unset($parent, $back);
     $view->setControlsStyle(AVPlayerViewControlsStyle::MINIMAL);
     expect($view->controlsStyle())->toBe(AVPlayerViewControlsStyle::MINIMAL);
@@ -116,7 +113,7 @@ it('makes and compares CMTimes', function (): void {
 });
 
 it('seeks to the time asked for with no tolerance, between two frames', function (): void {
-    $item = AVPlayerItem::playerItemWithURL(NSURL::fileURLWithPath(videoFixture()));
+    $item = AVPlayerItem::playerItemWithURL(fileURL(videoFixture()));
     $player = AVPlayer::playerWithPlayerItem($item);
     pumpUntil($this->app, fn () => $item->status() !== AVPlayerItemStatus::UNKNOWN, 5.0);
 
@@ -130,7 +127,8 @@ it('seeks to the time asked for with no tolerance, between two frames', function
 
 it('binds the failed-to-play-to-end notification and its error key', function (): void {
     $heard = null;
-    $item = AVPlayerItem::playerItemWithURL(NSURL::fileURLWithPath(videoFixture()));
+    $avItem = AVPlayerItem::playerItemWithURL(fileURL(videoFixture()));
+    $item = NSObject::fromPointer($avItem->pointer());
     $token = NSNotificationCenter::defaultCenter()->addObserverForNameObjectQueueUsingBlock(AVPlayerItemFailedToPlayToEndTimeNotification, $item, null, function (NSNotification $note) use (&$heard): void {
         $heard = $note->name();
     });

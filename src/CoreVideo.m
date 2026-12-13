@@ -9,19 +9,21 @@ void avkit_register_CoreVideo(int module_number)
 {
 	zend_register_functions(NULL, ext_functions, NULL, MODULE_PERSISTENT);
 	register_CoreVideo_symbols(module_number);
-	AVKIT_CF(CVBuffer, appkit_ce_CFType);
-	AVKIT_CF(CVImageBuffer, avkit_ce_CVBuffer);
-	AVKIT_CF(CVPixelBuffer, avkit_ce_CVImageBuffer);
+	AVKIT_CF_CLASS_ROOT(CVBuffer);
+	AVKIT_CF_CLASS(CVImageBuffer, avkit_ce_CVBuffer);
+	AVKIT_CF_CLASS(CVPixelBuffer, avkit_ce_CVImageBuffer);
 }
+
+AVKIT_HANDLE_METHODS(CVBuffer)
 
 void avkit_box_image_buffer(zval *rv, CVImageBufferRef buffer)
 {
 	zend_class_entry *ce = buffer != NULL && CFGetTypeID(buffer) == CVPixelBufferGetTypeID() ? avkit_ce_CVPixelBuffer : avkit_ce_CVImageBuffer;
 
-	appkit_box_cf_as(rv, buffer, ce);
+	avkit_box_cf(rv, buffer, ce);
 }
 
-#define PIXEL_BUFFER(obj) ((CVPixelBufferRef) APPKIT_CF(obj))
+#define PIXEL_BUFFER(obj) ((CVPixelBufferRef) AVKIT_CF(obj))
 
 #define PARSE_PIXEL_BUFFER \
 	zend_object *buffer; \

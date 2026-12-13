@@ -8,6 +8,7 @@ it('opens the fixture and lists one video and one audio track', function (): voi
     $audio = $asset->tracksWithMediaType(AVMediaTypeAudio);
 
     expect($asset)->toBeInstanceOf(AVAsset::class)
+        ->and($asset->URL())->toBe(fileURL(videoFixture()))
         ->and(round(CMTimeGetSeconds($asset->duration()), 2))->toBe(1.0)
         ->and($video)->toHaveCount(1)
         ->and($audio)->toHaveCount(1)
@@ -19,10 +20,9 @@ it('opens the fixture and lists one video and one audio track', function (): voi
 
 it('reads a video track\'s size, rate, range and format', function (): void {
     $track = fixtureAsset()->tracksWithMediaType(AVMediaTypeVideo)[0];
-    $size = $track->naturalSize();
     $formats = $track->formatDescriptions();
 
-    expect([$size->width, $size->height])->toBe([64.0, 48.0])
+    expect($track->naturalSize())->toBe([64.0, 48.0])
         ->and($track->nominalFrameRate())->toBe(10.0)
         ->and(round(CMTimeGetSeconds($track->timeRange()->duration), 2))->toBe(1.0)
         ->and($formats)->toHaveCount(1)
@@ -43,8 +43,9 @@ it('reads an audio track\'s stream description', function (): void {
         ->and($asbd->mChannelsPerFrame)->toBe(1);
 });
 
-it('lists no tracks for a file that is not there', function (): void {
-    $asset = AVURLAsset::URLAssetWithURLOptions(NSURL::fileURLWithPath('/nope/clip.mp4'), null);
+it('lists no tracks for a file that is not there, and takes no URL NSURL cannot read', function (): void {
+    $asset = AVURLAsset::URLAssetWithURLOptions(fileURL('/nope/clip.mp4'), null);
 
-    expect($asset->tracksWithMediaType(AVMediaTypeVideo))->toBe([]);
+    expect($asset->tracksWithMediaType(AVMediaTypeVideo))->toBe([])
+        ->and(fn () => AVURLAsset::URLAssetWithURLOptions('http://[::1', null))->toThrow(ValueError::class);
 });

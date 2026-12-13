@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-13
+
+* **Depends on no extension** (`2e6d358`): avkit no longer requires ext-appkit or compiles against its headers. Its own object model (`src/runtime.m`) boxes by class chain; every handle class is a root or extends an avkit class, with `pointer()` / `fromPointer()`; an `NSException` is `AVKitException`. An `NSURL` is a URL string (a `ValueError` for one `URLWithString:` cannot read), an `NSError` `['domain', 'code', 'localizedDescription']`, `naturalSize` `[width, height]`, `AVPlayerView::initWithFrame()` `[x, y, width, height]`. `AVPlayerView` keeps no main-thread gate. Tests join ext-appkit by address; it is a dev requirement. 41 passed, 2 skipped (probe builds only) on php@8.4 and php@8.4-zts. [on appkit](architecture/appkit.md), [errors](architecture/errors.md), [bindings](api/bindings.md)
+
 ## 2026-11-28
 
 * **Version**: 0.11.4 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README and AGENTS, for the `config.m4` fix below.

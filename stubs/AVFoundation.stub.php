@@ -4,73 +4,73 @@
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVPlayerItemDidPlayToEndTimeNotification)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVPlayerItemDidPlayToEndTimeNotification)
  */
 const AVPlayerItemDidPlayToEndTimeNotification = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeNotification)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeNotification)
  */
 const AVPlayerItemFailedToPlayToEndTimeNotification = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeErrorKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVPlayerItemFailedToPlayToEndTimeErrorKey)
  */
 const AVPlayerItemFailedToPlayToEndTimeErrorKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVMediaTypeVideo)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVMediaTypeVideo)
  */
 const AVMediaTypeVideo = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVMediaTypeAudio)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVMediaTypeAudio)
  */
 const AVMediaTypeAudio = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVFormatIDKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVFormatIDKey)
  */
 const AVFormatIDKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVSampleRateKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVSampleRateKey)
  */
 const AVSampleRateKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVNumberOfChannelsKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVNumberOfChannelsKey)
  */
 const AVNumberOfChannelsKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVLinearPCMBitDepthKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVLinearPCMBitDepthKey)
  */
 const AVLinearPCMBitDepthKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVLinearPCMIsFloatKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVLinearPCMIsFloatKey)
  */
 const AVLinearPCMIsFloatKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVLinearPCMIsBigEndianKey)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVLinearPCMIsBigEndianKey)
  */
 const AVLinearPCMIsBigEndianKey = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant((CFStringRef) AVLinearPCMIsNonInterleaved)
+ * @cvalue avkit_cfstring_constant((CFStringRef) AVLinearPCMIsNonInterleaved)
  */
 const AVLinearPCMIsNonInterleaved = UNKNOWN;
 
@@ -107,8 +107,16 @@ const kAudioFormatFlagIsNonInterleaved = UNKNOWN;
 /**
  * @not-serializable
  */
-class AVAsset extends NSObject
+class AVAsset
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public function duration(): CMTime {}
 
     /** @return AVAssetTrack[] */
@@ -123,22 +131,32 @@ class AVAsset extends NSObject
  */
 class AVURLAsset extends AVAsset
 {
-    /** $options is an NSDictionary: string keys, string, int, float, bool or NSObject values. */
-    public static function URLAssetWithURLOptions(NSURL $URL, ?array $options): static {}
+    /** $URL is the NSURL's string; one NSURL cannot read is a ValueError. $options is an NSDictionary: string keys, string, int, float, bool or avkit object values. */
+    public static function URLAssetWithURLOptions(string $URL, ?array $options): static {}
 
-    public function URL(): NSURL {}
+    /** The NSURL's absoluteString. */
+    public function URL(): string {}
 }
 
 /**
  * @not-serializable
  */
-class AVAssetTrack extends NSObject
+class AVAssetTrack
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public function trackID(): int {}
 
     public function mediaType(): string {}
 
-    public function naturalSize(): NSSize {}
+    /** The CGSize as [width, height]. */
+    public function naturalSize(): array {}
 
     public function nominalFrameRate(): float {}
 
@@ -160,8 +178,16 @@ enum AVAssetReaderStatus: int
 /**
  * @not-serializable
  */
-class AVAssetReaderOutput extends NSObject
+class AVAssetReaderOutput
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public function mediaType(): string {}
 
     public function alwaysCopiesSampleData(): bool {}
@@ -176,7 +202,7 @@ class AVAssetReaderOutput extends NSObject
  */
 class AVAssetReaderTrackOutput extends AVAssetReaderOutput
 {
-    /** $outputSettings is an NSDictionary: string keys, string, int, float, bool or NSObject values. */
+    /** $outputSettings is an NSDictionary: string keys, string, int, float, bool or avkit object values. */
     public static function assetReaderTrackOutputWithTrackOutputSettings(AVAssetTrack $track, ?array $outputSettings): static {}
 
     public function track(): AVAssetTrack {}
@@ -185,15 +211,25 @@ class AVAssetReaderTrackOutput extends AVAssetReaderOutput
 /**
  * @not-serializable
  */
-class AVAssetReader extends NSObject
+class AVAssetReader
 {
-    public static function assetReaderWithAssetError(AVAsset $asset, ?NSError &$outError = null): ?static {}
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
+    /** $outError receives the NSError as ['domain', 'code', 'localizedDescription'], or null. */
+    public static function assetReaderWithAssetError(AVAsset $asset, ?array &$outError = null): ?static {}
 
     public function asset(): AVAsset {}
 
     public function status(): AVAssetReaderStatus {}
 
-    public function error(): ?NSError {}
+    /** The NSError as ['domain', 'code', 'localizedDescription'], or null. */
+    public function error(): ?array {}
 
     public function timeRange(): CMTimeRange {}
 
@@ -218,16 +254,25 @@ enum AVPlayerItemStatus: int
 /**
  * @not-serializable
  */
-class AVPlayerItem extends NSObject
+class AVPlayerItem
 {
-    public static function playerItemWithURL(NSURL $URL): static {}
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
+    /** $URL is the NSURL's string; one NSURL cannot read is a ValueError. */
+    public static function playerItemWithURL(string $URL): static {}
 
     public function status(): AVPlayerItemStatus {}
 
     public function duration(): CMTime {}
 
-    /** The NSError when status is FAILED. */
-    public function error(): ?NSError {}
+    /** The NSError when status is FAILED, as ['domain', 'code', 'localizedDescription']. */
+    public function error(): ?array {}
 
     /** @return AVPlayerItemOutput[] */
     public function outputs(): array {}
@@ -240,8 +285,16 @@ class AVPlayerItem extends NSObject
 /**
  * @not-serializable
  */
-class AVPlayerItemOutput extends NSObject
+class AVPlayerItemOutput
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public function itemTimeForHostTime(float $hostTimeInSeconds): CMTime {}
 
     public function itemTimeForMachAbsoluteTime(int $machAbsoluteTime): CMTime {}
@@ -256,10 +309,10 @@ class AVPlayerItemOutput extends NSObject
  */
 class AVPlayerItemVideoOutput extends AVPlayerItemOutput
 {
-    /** $pixelBufferAttributes is an NSDictionary: string keys, string, int, float, bool or NSObject values. */
+    /** $pixelBufferAttributes is an NSDictionary: string keys, string, int, float, bool or avkit object values. */
     public static function initWithPixelBufferAttributes(?array $pixelBufferAttributes): static {}
 
-    /** $outputSettings is an NSDictionary: string keys, string, int, float, bool or NSObject values. */
+    /** $outputSettings is an NSDictionary: string keys, string, int, float, bool or avkit object values. */
     public static function initWithOutputSettings(?array $outputSettings): static {}
 
     public function hasNewPixelBufferForItemTime(CMTime $itemTime): bool {}
@@ -285,8 +338,16 @@ enum AVPlayerActionAtItemEnd: int
 /**
  * @not-serializable
  */
-class AVPlayer extends NSObject
+class AVPlayer
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The object at $pointer (another extension's pointer()), trusted to be this class's native object, boxed as its nearest avkit class; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
+
     public static function playerWithPlayerItem(?AVPlayerItem $item): static {}
 
     public function play(): void {}

@@ -19,12 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check out ext-appkit
-        uses: actions/checkout@v4
-        with:
-          repository: php-io-extensions/appkit
-          path: appkit
-
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -33,23 +27,14 @@ jobs:
         env:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
-      - name: Build and install ext-appkit (the .so and the headers avkit compiles against)
-        working-directory: appkit
-        run: |
-          phpize
-          ./configure --enable-appkit
-          make -j"$(sysctl -n hw.ncpu)"
-          sudo make install
-
       - name: Build
         run: |
           phpize
           ./configure --enable-avkit
           make -j"$(sysctl -n hw.ncpu)"
 
-      # php -n reads no ini, so it looks in its compiled-in extension_dir, not the
-      # pecl dir Homebrew's make install uses: load appkit from its build path.
+      # php -n reads no ini: avkit loads with no other extension.
       - name: Load
         run: |
-          php -n -d extension="$PWD/appkit/modules/appkit.so" -d extension="$PWD/modules/avkit.so" -r 'exit(extension_loaded("avkit") ? 0 : 1);'
-          php -n -d extension="$PWD/appkit/modules/appkit.so" -d extension="$PWD/modules/avkit.so" --ri avkit
+          php -n -d extension="$PWD/modules/avkit.so" -r 'exit(extension_loaded("avkit") && ! extension_loaded("appkit") ? 0 : 1);'
+          php -n -d extension="$PWD/modules/avkit.so" --ri avkit

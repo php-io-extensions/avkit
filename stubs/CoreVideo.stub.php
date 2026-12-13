@@ -16,15 +16,22 @@ const kCVPixelFormatType_32BGRA = UNKNOWN;
 
 /**
  * @var string
- * @cvalue appkit_cfstring_constant(kCVPixelBufferPixelFormatTypeKey)
+ * @cvalue avkit_cfstring_constant(kCVPixelBufferPixelFormatTypeKey)
  */
 const kCVPixelBufferPixelFormatTypeKey = UNKNOWN;
 
 /**
  * @not-serializable
  */
-class CVBuffer extends CFType
+class CVBuffer
 {
+    private function __construct() {}
+
+    /** The object's address, for handing it to another extension. */
+    public function pointer(): int {}
+
+    /** The CF object at $pointer (another extension's pointer()), trusted to be this class's native object; 0 is null. */
+    public static function fromPointer(int $pointer): ?static {}
 }
 
 /**

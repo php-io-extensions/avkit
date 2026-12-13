@@ -46,15 +46,16 @@ it('gives no reader and the NSError for a missing or non-media file', function (
     $junk = sys_get_temp_dir().'/avkit-junk-'.getmypid().'.mp4';
     file_put_contents($junk, "not media\n");
 
-    $missing = AVAssetReader::assetReaderWithAssetError(AVURLAsset::URLAssetWithURLOptions(NSURL::fileURLWithPath('/nope/clip.mp4'), null), $missingError);
-    $notMedia = AVAssetReader::assetReaderWithAssetError(AVURLAsset::URLAssetWithURLOptions(NSURL::fileURLWithPath($junk), null), $notMediaError);
+    $missing = AVAssetReader::assetReaderWithAssetError(AVURLAsset::URLAssetWithURLOptions(fileURL('/nope/clip.mp4'), null), $missingError);
+    $notMedia = AVAssetReader::assetReaderWithAssetError(AVURLAsset::URLAssetWithURLOptions(fileURL($junk), null), $notMediaError);
     unlink($junk);
 
     expect($missing)->toBeNull()
-        ->and($missingError)->toBeInstanceOf(NSError::class)
-        ->and($missingError->code())->toBe(-11800)
+        ->and(array_keys($missingError))->toBe(['domain', 'code', 'localizedDescription'])
+        ->and($missingError['domain'])->toBe('AVFoundationErrorDomain')
+        ->and($missingError['code'])->toBe(-11800)
         ->and($notMedia)->toBeNull()
-        ->and($notMediaError->code())->toBe(-11829);
+        ->and($notMediaError['code'])->toBe(-11829);
 });
 
 it('copies sample data unless told not to', function (): void {

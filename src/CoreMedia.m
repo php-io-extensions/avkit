@@ -19,12 +19,16 @@ void avkit_register_CoreMedia(int module_number)
 	avkit_ce_CMTimeRange = register_class_CMTimeRange();
 	avkit_ce_CMVideoDimensions = register_class_CMVideoDimensions();
 	avkit_ce_AudioStreamBasicDescription = register_class_AudioStreamBasicDescription();
-	AVKIT_CF(CMSampleBuffer, appkit_ce_CFType);
-	AVKIT_CF(CMBlockBuffer, appkit_ce_CFType);
-	AVKIT_CF(CMFormatDescription, appkit_ce_CFType);
-	AVKIT_CF(CMVideoFormatDescription, avkit_ce_CMFormatDescription);
-	AVKIT_CF(CMAudioFormatDescription, avkit_ce_CMFormatDescription);
+	AVKIT_CF_CLASS_ROOT(CMSampleBuffer);
+	AVKIT_CF_CLASS_ROOT(CMBlockBuffer);
+	AVKIT_CF_CLASS_ROOT(CMFormatDescription);
+	AVKIT_CF_CLASS(CMVideoFormatDescription, avkit_ce_CMFormatDescription);
+	AVKIT_CF_CLASS(CMAudioFormatDescription, avkit_ce_CMFormatDescription);
 }
+
+AVKIT_HANDLE_METHODS(CMSampleBuffer)
+AVKIT_HANDLE_METHODS(CMBlockBuffer)
+AVKIT_HANDLE_METHODS(CMFormatDescription)
 
 void avkit_box_format_description(zval *rv, CMFormatDescriptionRef desc)
 {
@@ -39,7 +43,7 @@ void avkit_box_format_description(zval *rv, CMFormatDescriptionRef desc)
 			ce = avkit_ce_CMAudioFormatDescription;
 		}
 	}
-	appkit_box_cf_as(rv, desc, ce);
+	avkit_box_cf(rv, desc, ce);
 }
 
 bool avkit_cmtimerange_from(zend_object *range, uint32_t arg_num, CMTimeRange *out)
@@ -149,7 +153,7 @@ ZEND_FUNCTION(CMTimeRangeGetEnd)
 	avkit_cmtime_new(return_value, CMTimeRangeGetEnd(range));
 }
 
-#define SAMPLE_BUFFER(obj) ((CMSampleBufferRef) APPKIT_CF(obj))
+#define SAMPLE_BUFFER(obj) ((CMSampleBufferRef) AVKIT_CF(obj))
 
 #define SAMPLE_PARSE \
 	zend_object *sbuf; \
@@ -166,7 +170,7 @@ ZEND_FUNCTION(CMSampleBufferGetImageBuffer)
 ZEND_FUNCTION(CMSampleBufferGetDataBuffer)
 {
 	SAMPLE_PARSE
-	appkit_box_cf_as(return_value, CMSampleBufferGetDataBuffer(SAMPLE_BUFFER(sbuf)), avkit_ce_CMBlockBuffer);
+	avkit_box_cf(return_value, CMSampleBufferGetDataBuffer(SAMPLE_BUFFER(sbuf)), avkit_ce_CMBlockBuffer);
 }
 
 ZEND_FUNCTION(CMSampleBufferGetFormatDescription)
@@ -201,7 +205,7 @@ ZEND_FUNCTION(CMBlockBufferGetDataLength)
 		Z_PARAM_OBJ_OF_CLASS(buffer, avkit_ce_CMBlockBuffer)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_LONG((zend_long) CMBlockBufferGetDataLength((CMBlockBufferRef) APPKIT_CF(buffer)));
+	RETURN_LONG((zend_long) CMBlockBufferGetDataLength((CMBlockBufferRef) AVKIT_CF(buffer)));
 }
 
 ZEND_FUNCTION(CMBlockBufferCopyDataBytes)
@@ -218,7 +222,7 @@ ZEND_FUNCTION(CMBlockBufferCopyDataBytes)
 	ZEND_PARSE_PARAMETERS_END();
 
 	zend_string *bytes = zend_string_safe_alloc(1, (size_t) length, 0, 0);
-	OSStatus status = CMBlockBufferCopyDataBytes((CMBlockBufferRef) APPKIT_CF(buffer), (size_t) offset, (size_t) length, ZSTR_VAL(bytes));
+	OSStatus status = CMBlockBufferCopyDataBytes((CMBlockBufferRef) AVKIT_CF(buffer), (size_t) offset, (size_t) length, ZSTR_VAL(bytes));
 
 	if (status == kCMBlockBufferNoErr) {
 		ZSTR_VAL(bytes)[length] = '\0';
@@ -237,7 +241,7 @@ ZEND_FUNCTION(CMFormatDescriptionGetMediaType)
 		Z_PARAM_OBJ_OF_CLASS(desc, avkit_ce_CMFormatDescription)
 	ZEND_PARSE_PARAMETERS_END();
 
-	RETURN_LONG((zend_long) CMFormatDescriptionGetMediaType((CMFormatDescriptionRef) APPKIT_CF(desc)));
+	RETURN_LONG((zend_long) CMFormatDescriptionGetMediaType((CMFormatDescriptionRef) AVKIT_CF(desc)));
 }
 
 ZEND_FUNCTION(CMVideoFormatDescriptionGetDimensions)
@@ -248,7 +252,7 @@ ZEND_FUNCTION(CMVideoFormatDescriptionGetDimensions)
 		Z_PARAM_OBJ_OF_CLASS(desc, avkit_ce_CMVideoFormatDescription)
 	ZEND_PARSE_PARAMETERS_END();
 
-	CMVideoDimensions dimensions = CMVideoFormatDescriptionGetDimensions((CMVideoFormatDescriptionRef) APPKIT_CF(desc));
+	CMVideoDimensions dimensions = CMVideoFormatDescriptionGetDimensions((CMVideoFormatDescriptionRef) AVKIT_CF(desc));
 
 	object_init_ex(return_value, avkit_ce_CMVideoDimensions);
 	ZVAL_LONG(OBJ_PROP_NUM(Z_OBJ_P(return_value), 0), (zend_long) dimensions.width);
@@ -263,7 +267,7 @@ ZEND_FUNCTION(CMAudioFormatDescriptionGetStreamBasicDescription)
 		Z_PARAM_OBJ_OF_CLASS(desc, avkit_ce_CMAudioFormatDescription)
 	ZEND_PARSE_PARAMETERS_END();
 
-	const AudioStreamBasicDescription *asbd = CMAudioFormatDescriptionGetStreamBasicDescription((CMAudioFormatDescriptionRef) APPKIT_CF(desc));
+	const AudioStreamBasicDescription *asbd = CMAudioFormatDescriptionGetStreamBasicDescription((CMAudioFormatDescriptionRef) AVKIT_CF(desc));
 
 	if (asbd == NULL) {
 		RETURN_NULL();

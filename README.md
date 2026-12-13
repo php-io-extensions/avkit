@@ -5,13 +5,12 @@
 
 1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.11.4. macOS only.
 
-A handle is one PHP object per native object, retained while PHP holds it. Requires ext-appkit 0.11.3: avkit's classes are appkit objects, `AVPlayerView` is an appkit `NSView`, and an `NSURL`, `NSError`, `CGSize` or `CFTypeRef` is appkit's `NSURL`, `NSError`, `NSSize` or `CFType`. An `NSException` becomes appkit's `AppKitException`.
+A handle is one PHP object per native object, retained while PHP holds it. avkit depends on no other extension: an `NSURL` is a URL string, an `NSError` is `['domain', 'code', 'localizedDescription']`, a `CGSize` is `[width, height]` and an `NSRect` is `[x, y, width, height]`. Another extension takes an avkit object by its address: `NSView::fromPointer($playerView->pointer())` puts an `AVPlayerView` into an ext-appkit view hierarchy. An `NSException` becomes `AVKitException`.
 
 ## Requirements
 
 - macOS
 - PHP 8.4, NTS or ZTS
-- ext-appkit 0.11.3, installed first (avkit compiles against its headers and loads after it)
 
 ## Install
 
@@ -34,8 +33,10 @@ That builds into Homebrew `php@8.4` and `php@8.4-zts`, ad-hoc signs the `.so`, a
 - One PHP class per native class or CF type, one method per selector. Keywords are joined in camelCase: `assetReaderTrackOutputWithTrack:outputSettings:` is `assetReaderTrackOutputWithTrackOutputSettings()`.
 - A C function is a global function under its C name: `CMTimeMake()`, `CMSampleBufferGetImageBuffer()`, `CVPixelBufferGetBytesPerRow()`.
 - Enum cases are the C constant without its type prefix, in upper snake case: `AVAssetReaderStatusCompleted` is `AVAssetReaderStatus::COMPLETED`.
-- An `NSDictionary` argument (asset options, reader output settings) is a PHP array with string keys and string, int, float, bool or object values.
-- An `NSError**` is a by-reference `?NSError &$error` in native position. A nil result is `null`.
+- An `NSDictionary` argument (asset options, reader output settings) is a PHP array with string keys and string, int, float, bool or avkit object values.
+- An `NSURL` argument is a URL string (`file:///path/movie.mp4`); one `URLWithString:` cannot read is a `ValueError`.
+- An `NSError**` is a by-reference `?array &$error` in native position, set to `['domain', 'code', 'localizedDescription']` or `null`.
+- Every handle has `pointer()`, its address, and `fromPointer()`, the avkit object at an address another extension answered.
 - A pixel address is an `int` (`CVPixelBufferGetBaseAddress()`), valid while the buffer is locked. `CMBlockBufferCopyDataBytes()` writes the bytes into its by-reference string when it returns 0.
 
 ## What is bound
@@ -43,7 +44,7 @@ That builds into Homebrew `php@8.4` and `php@8.4-zts`, ad-hoc signs the `.so`, a
 | Framework | Bound |
 |---|---|
 | AVFoundation | `AVAsset` (duration, tracks, tracksWithMediaType:), `AVURLAsset` (URLAssetWithURL:options:, URL), `AVAssetTrack` (trackID, mediaType, naturalSize, nominalFrameRate, timeRange, formatDescriptions), `AVAssetReader` (assetReaderWithAsset:error:, asset, status, error, timeRange (+set), canAddOutput:, addOutput:, startReading, cancelReading), `AVAssetReaderOutput` (mediaType, alwaysCopiesSampleData (+set), copyNextSampleBuffer), `AVAssetReaderTrackOutput` (assetReaderTrackOutputWithTrack:outputSettings:, track), `AVPlayerItem` (playerItemWithURL:, status, duration, error), `AVPlayer` (playerWithPlayerItem:, play, pause, rate (+set), currentTime, seekToTime:, isMuted (+set), timeControlStatus, actionAtItemEnd (+set), currentItem, replaceCurrentItemWithPlayerItem:). Enums `AVAssetReaderStatus`, `AVPlayerItemStatus`, `AVPlayerTimeControlStatus`, `AVPlayerActionAtItemEnd`. Constants `AVMediaTypeVideo`, `AVMediaTypeAudio`, `AVPlayerItemDidPlayToEndTimeNotification`, `AVFormatIDKey`, `AVSampleRateKey`, `AVNumberOfChannelsKey`, `AVLinearPCMBitDepthKey`, `AVLinearPCMIsFloatKey`, `AVLinearPCMIsBigEndianKey`, `AVLinearPCMIsNonInterleaved`, `kAudioFormatLinearPCM` |
-| AVKit | `AVPlayerView extends NSView` (player (+set), controlsStyle (+set)), enum `AVPlayerViewControlsStyle` |
+| AVKit | `AVPlayerView` (initWithFrame:, player (+set), controlsStyle (+set)), enum `AVPlayerViewControlsStyle`, `AVKitException` |
 | CoreMedia | `CMTime`, `CMTimeRange`, `CMVideoDimensions`, `AudioStreamBasicDescription` value classes; `CMSampleBuffer`, `CMBlockBuffer`, `CMFormatDescription`, `CMVideoFormatDescription`, `CMAudioFormatDescription`; `CMTimeMake`, `CMTimeMakeWithSeconds`, `CMTimeGetSeconds`, `CMTimeCompare`, `CMTimeRangeMake`, `CMTimeRangeGetEnd`, `CMSampleBufferGetImageBuffer`, `CMSampleBufferGetDataBuffer`, `CMSampleBufferGetFormatDescription`, `CMSampleBufferGetPresentationTimeStamp`, `CMSampleBufferGetDuration`, `CMSampleBufferGetNumSamples`, `CMBlockBufferGetDataLength`, `CMBlockBufferCopyDataBytes`, `CMFormatDescriptionGetMediaType`, `CMVideoFormatDescriptionGetDimensions`, `CMAudioFormatDescriptionGetStreamBasicDescription`; `kCMTimeFlags_*`, `kCMMediaType_Video`, `kCMMediaType_Audio` |
 | CoreVideo | `CVBuffer`, `CVImageBuffer`, `CVPixelBuffer`; `CVPixelBufferLockBaseAddress`, `CVPixelBufferUnlockBaseAddress`, `CVPixelBufferGetBaseAddress`, `CVPixelBufferGetBytesPerRow`, `CVPixelBufferGetWidth`, `CVPixelBufferGetHeight`, `CVPixelBufferGetPixelFormatType`, `CVPixelBufferGetDataSize`, `CVPixelBufferIsPlanar`, `CVPixelBufferGetPlaneCount` and the `…OfPlane` getters; `kCVPixelBufferLock_ReadOnly`, `kCVPixelFormatType_32BGRA`, `kCVPixelBufferPixelFormatTypeKey` |
 
@@ -65,8 +66,8 @@ php84 scripts/support.php --check   # exits 1 when either is stale
 Every frame of a movie as BGRA pixels, every audio chunk as 16-bit PCM:
 
 ```php
-$asset = AVURLAsset::URLAssetWithURLOptions(NSURL::fileURLWithPath('movie.mp4'), null);
-$reader = AVAssetReader::assetReaderWithAssetError($asset, $error) ?? throw new RuntimeException($error->localizedDescription());
+$asset = AVURLAsset::URLAssetWithURLOptions('file:///Users/me/movie.mp4', null);
+$reader = AVAssetReader::assetReaderWithAssetError($asset, $error) ?? throw new RuntimeException($error['localizedDescription']);
 $video = AVAssetReaderTrackOutput::assetReaderTrackOutputWithTrackOutputSettings(
     $asset->tracksWithMediaType(AVMediaTypeVideo)[0],
     [kCVPixelBufferPixelFormatTypeKey => kCVPixelFormatType_32BGRA],
@@ -82,20 +83,22 @@ $reader->startReading();
 
 // One reader feeds both outputs: read them in turn so neither backs up behind the other.
 do {
-    if (($frame = $video->copyNextSampleBuffer()) !== null) {
+    if (! is_null($frame = $video->copyNextSampleBuffer())) {
         $pixels = CMSampleBufferGetImageBuffer($frame);
         CVPixelBufferLockBaseAddress($pixels, kCVPixelBufferLock_ReadOnly);
         $address = CVPixelBufferGetBaseAddress($pixels);   // BGRA, CVPixelBufferGetBytesPerRow() bytes a row
         CVPixelBufferUnlockBaseAddress($pixels, kCVPixelBufferLock_ReadOnly);
     }
-    if (($chunk = $audio->copyNextSampleBuffer()) !== null) {
+    if (! is_null($chunk = $audio->copyNextSampleBuffer())) {
         $block = CMSampleBufferGetDataBuffer($chunk);
         CMBlockBufferCopyDataBytes($block, 0, CMBlockBufferGetDataLength($block), $pcm);
     }
-} while ($frame !== null || $chunk !== null);
+} while (! is_null($frame) || ! is_null($chunk));
 ```
 
 ## Test
+
+The tests drive the run loop and notifications through ext-appkit, a dev requirement only.
 
 ```bash
 composer install

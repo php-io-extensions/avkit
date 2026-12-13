@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 87c7c2b397618b8eac98f95a686f1db5cb493947 */
+ * Stub hash: 97cdd9150d6d04dafc1f637bee8e1e627e989490 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_CVPixelBufferLockBaseAddress, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, pixelBuffer, CVPixelBuffer, 0)
@@ -42,6 +42,16 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_CVPixelBufferGetHeightOfPlane arginfo_CVPixelBufferGetBaseAddressOfPlane
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_CVBuffer___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CVBuffer_pointer, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CVBuffer_fromPointer, 0, 1, IS_STATIC, 1)
+	ZEND_ARG_TYPE_INFO(0, pointer, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_FUNCTION(CVPixelBufferLockBaseAddress);
 ZEND_FUNCTION(CVPixelBufferUnlockBaseAddress);
 ZEND_FUNCTION(CVPixelBufferGetBaseAddress);
@@ -56,6 +66,9 @@ ZEND_FUNCTION(CVPixelBufferGetBaseAddressOfPlane);
 ZEND_FUNCTION(CVPixelBufferGetBytesPerRowOfPlane);
 ZEND_FUNCTION(CVPixelBufferGetWidthOfPlane);
 ZEND_FUNCTION(CVPixelBufferGetHeightOfPlane);
+ZEND_METHOD(CVBuffer, __construct);
+ZEND_METHOD(CVBuffer, pointer);
+ZEND_METHOD(CVBuffer, fromPointer);
 
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(CVPixelBufferLockBaseAddress, arginfo_CVPixelBufferLockBaseAddress)
@@ -75,19 +88,26 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE_END
 };
 
+static const zend_function_entry class_CVBuffer_methods[] = {
+	ZEND_ME(CVBuffer, __construct, arginfo_class_CVBuffer___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(CVBuffer, pointer, arginfo_class_CVBuffer_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(CVBuffer, fromPointer, arginfo_class_CVBuffer_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
 static void register_CoreVideo_symbols(int module_number)
 {
 	REGISTER_LONG_CONSTANT("kCVPixelBufferLock_ReadOnly", kCVPixelBufferLock_ReadOnly, CONST_PERSISTENT);
 	REGISTER_LONG_CONSTANT("kCVPixelFormatType_32BGRA", kCVPixelFormatType_32BGRA, CONST_PERSISTENT);
-	REGISTER_STRING_CONSTANT("kCVPixelBufferPixelFormatTypeKey", appkit_cfstring_constant(kCVPixelBufferPixelFormatTypeKey), CONST_PERSISTENT);
+	REGISTER_STRING_CONSTANT("kCVPixelBufferPixelFormatTypeKey", avkit_cfstring_constant(kCVPixelBufferPixelFormatTypeKey), CONST_PERSISTENT);
 }
 
-static zend_class_entry *register_class_CVBuffer(zend_class_entry *class_entry_CFType)
+static zend_class_entry *register_class_CVBuffer(void)
 {
 	zend_class_entry ce, *class_entry;
 
-	INIT_CLASS_ENTRY(ce, "CVBuffer", NULL);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_NOT_SERIALIZABLE);
+	INIT_CLASS_ENTRY(ce, "CVBuffer", class_CVBuffer_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

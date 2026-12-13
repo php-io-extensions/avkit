@@ -21,7 +21,7 @@ it('sets and reads the player volume', function (): void {
 });
 
 it('attaches a video output to an item and copies the picture due while the player plays', function (): void {
-    $item = AVPlayerItem::playerItemWithURL(NSURL::fileURLWithPath(videoFixture()));
+    $item = AVPlayerItem::playerItemWithURL(fileURL(videoFixture()));
     $output = AVPlayerItemVideoOutput::initWithPixelBufferAttributes(BGRA_SETTINGS);
     $output->setSuppressesPlayerRendering(true);
     expect($output->suppressesPlayerRendering())->toBeTrue()

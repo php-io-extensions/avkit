@@ -1,15 +1,15 @@
 {
   "symbols": {},
   "glue": {
-    "CMVideoDimensions": {"methods": ["__construct"], "forwards": "CoreMedia's anonymous-struct typedef CMVideoDimensions (CMFormatDescription.h), which the guard's index does not read"}
+    "CMVideoDimensions": {"methods": ["__construct"], "forwards": "CoreMedia's anonymous-struct typedef CMVideoDimensions (CMFormatDescription.h), which the guard's index does not read"}, "*": {"methods": ["pointer", "fromPointer"], "forwards": "address hand-off on every handle class"}, "AVKitException": {"methods": []}
   },
   "helpers": {
-    "marshal": ["avkit_cmtime_from", "avkit_cmtimerange_from", "appkit_nsdictionary"],
-    "translate": ["appkit_throw_nsexception"]
+    "marshal": ["avkit_cmtime_from", "avkit_cmtimerange_from", "avkit_nsdictionary", "avkit_url_from", "avkit_rect_from"],
+    "translate": ["avkit_throw_nsexception"]
   },
   "sites": {},
   "typemap": {
     "CMMediaType": ["int"],
-    "OSType": ["int"]
+    "OSType": ["int"], "NSError": ["array"], "NSURL": ["string"], "CGSize": ["array"], "NSRect": ["array"]
   }
 }

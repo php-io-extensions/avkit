@@ -5,9 +5,7 @@
 #   ./install-macos.sh                      # Homebrew php@8.4 (NTS) and php@8.4-zts
 #   ./install-macos.sh /path/to/bin/php ... # specific PHP binaries
 #
-# ext-appkit must be installed into the same PHP first: avkit compiles against
-# its headers and loads after it (30-avkit.ini sorts after 30-appkit.ini).
-# For each PHP: phpize/configure/make against that PHP's php-config, copy the
+# avkit needs no other extension. For each PHP: phpize/configure/make against that PHP's php-config, copy the
 # .so into its extension_dir, re-sign it ad hoc so amfid accepts it on first
 # load, and enable it with 30-avkit.ini in its conf.d scan dir.
 #
@@ -41,7 +39,6 @@ for PHP_BIN in "${PHP_BINS[@]}"; do
     for tool in "$PHP_BIN" "$PHPIZE" "$PHP_CONFIG"; do
         [[ -x "$tool" ]] || die "$tool not found or not executable"
     done
-    "$PHP_BIN" -r 'exit(extension_loaded("appkit") ? 0 : 1);' || die "ext-appkit is not loaded in ${PHP_BIN}; install it first"
 
     step "Building for $("$PHP_BIN" -r 'echo PHP_VERSION, PHP_ZTS ? " ZTS" : " NTS";') (${PHP_BIN})"
     BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/avkit-build.XXXXXX")"

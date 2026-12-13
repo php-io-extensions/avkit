@@ -33,9 +33,15 @@ function pcm16Settings(): array
         AVLinearPCMIsBigEndianKey => false, AVLinearPCMIsNonInterleaved => false];
 }
 
+/** The file: URL string of an absolute path, each path segment percent-encoded. */
+function fileURL(string $path): string
+{
+    return 'file://'.implode('/', array_map(rawurlencode(...), explode('/', $path)));
+}
+
 function fixtureAsset(): AVURLAsset
 {
-    return AVURLAsset::URLAssetWithURLOptions(NSURL::fileURLWithPath(videoFixture()), null);
+    return AVURLAsset::URLAssetWithURLOptions(fileURL(videoFixture()), null);
 }
 
 /**
@@ -75,7 +81,7 @@ function probeExtension(string $name): string
 }
 
 /**
- * Runs $code in a child of this PHP with only appkit and the probe build of avkit loaded.
+ * Runs $code in a child of this PHP with only the probe build of avkit loaded.
  * $siteOff names the kept site AVKIT_PROBE_OFF turns off; null keeps every site.
  *
  * @return array{signal: ?int, exit: ?int, stdout: string, stderr: string}
@@ -94,7 +100,7 @@ function probeRun(string $code, ?string $siteOff): array
     if ($siteOff !== null) {
         $env['AVKIT_PROBE_OFF'] = $siteOff;
     }
-    $command = [PHP_BINARY, '-n', '-d', 'memory_limit=128M', '-d', 'extension='.probeExtension('appkit'), '-d', 'extension='.probeExtension('avkit'), $script];
+    $command = [PHP_BINARY, '-n', '-d', 'memory_limit=128M', '-d', 'extension='.probeExtension('avkit'), $script];
     $process = proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['file', $out, 'w'], 2 => ['file', $err, 'w']], $pipes, null, $env);
     $deadline = microtime(true) + 30.0;
     do {
@@ -121,7 +127,7 @@ function probeRun(string $code, ?string $siteOff): array
     return $result;
 }
 
-/** Runs the main run loop until $until answers true or $seconds pass. */
+/** Runs the main run loop, through ext-appkit, until $until answers true or $seconds pass. */
 function pumpUntil(NSApplication $app, callable $until, float $seconds): bool
 {
     $limit = microtime(true) + $seconds;

@@ -18,10 +18,10 @@
         }
     ],
     "require": {
-        "php": ">=8.4",
-        "ext-appkit": "^0.11.3"
+        "php": ">=8.4"
     },
     "require-dev": {
+        "ext-appkit": "^0.11.3",
         "pestphp/pest": "^4.0"
     },
     "config": {

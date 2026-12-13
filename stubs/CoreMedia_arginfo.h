@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d9a5bf0486e355c61c0c88fa5aa713ab3231ea17 */
+ * Stub hash: bd379683fef3719f58f8a31584e751f71a3b6783 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_CMTimeMake, 0, 2, CMTime, 0)
 	ZEND_ARG_TYPE_INFO(0, value, IS_LONG, 0)
@@ -103,6 +103,28 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_AudioStreamBasicDescription___construct, 0,
 	ZEND_ARG_TYPE_INFO(0, mReserved, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_CMSampleBuffer___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CMSampleBuffer_pointer, 0, 0, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_CMSampleBuffer_fromPointer, 0, 1, IS_STATIC, 1)
+	ZEND_ARG_TYPE_INFO(0, pointer, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_CMBlockBuffer___construct arginfo_class_CMSampleBuffer___construct
+
+#define arginfo_class_CMBlockBuffer_pointer arginfo_class_CMSampleBuffer_pointer
+
+#define arginfo_class_CMBlockBuffer_fromPointer arginfo_class_CMSampleBuffer_fromPointer
+
+#define arginfo_class_CMFormatDescription___construct arginfo_class_CMSampleBuffer___construct
+
+#define arginfo_class_CMFormatDescription_pointer arginfo_class_CMSampleBuffer_pointer
+
+#define arginfo_class_CMFormatDescription_fromPointer arginfo_class_CMSampleBuffer_fromPointer
+
 ZEND_FUNCTION(CMTimeMake);
 ZEND_FUNCTION(CMTimeMakeWithSeconds);
 ZEND_FUNCTION(CMTimeGetSeconds);
@@ -124,6 +146,15 @@ ZEND_METHOD(CMTime, __construct);
 ZEND_METHOD(CMTimeRange, __construct);
 ZEND_METHOD(CMVideoDimensions, __construct);
 ZEND_METHOD(AudioStreamBasicDescription, __construct);
+ZEND_METHOD(CMSampleBuffer, __construct);
+ZEND_METHOD(CMSampleBuffer, pointer);
+ZEND_METHOD(CMSampleBuffer, fromPointer);
+ZEND_METHOD(CMBlockBuffer, __construct);
+ZEND_METHOD(CMBlockBuffer, pointer);
+ZEND_METHOD(CMBlockBuffer, fromPointer);
+ZEND_METHOD(CMFormatDescription, __construct);
+ZEND_METHOD(CMFormatDescription, pointer);
+ZEND_METHOD(CMFormatDescription, fromPointer);
 
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(CMTimeMake, arginfo_CMTimeMake)
@@ -163,6 +194,27 @@ static const zend_function_entry class_CMVideoDimensions_methods[] = {
 
 static const zend_function_entry class_AudioStreamBasicDescription_methods[] = {
 	ZEND_ME(AudioStreamBasicDescription, __construct, arginfo_class_AudioStreamBasicDescription___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CMSampleBuffer_methods[] = {
+	ZEND_ME(CMSampleBuffer, __construct, arginfo_class_CMSampleBuffer___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(CMSampleBuffer, pointer, arginfo_class_CMSampleBuffer_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(CMSampleBuffer, fromPointer, arginfo_class_CMSampleBuffer_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CMBlockBuffer_methods[] = {
+	ZEND_ME(CMBlockBuffer, __construct, arginfo_class_CMBlockBuffer___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(CMBlockBuffer, pointer, arginfo_class_CMBlockBuffer_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(CMBlockBuffer, fromPointer, arginfo_class_CMBlockBuffer_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_CMFormatDescription_methods[] = {
+	ZEND_ME(CMFormatDescription, __construct, arginfo_class_CMFormatDescription___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(CMFormatDescription, pointer, arginfo_class_CMFormatDescription_pointer, ZEND_ACC_PUBLIC)
+	ZEND_ME(CMFormatDescription, fromPointer, arginfo_class_CMFormatDescription_fromPointer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_FE_END
 };
 
@@ -321,32 +373,32 @@ static zend_class_entry *register_class_AudioStreamBasicDescription(void)
 	return class_entry;
 }
 
-static zend_class_entry *register_class_CMSampleBuffer(zend_class_entry *class_entry_CFType)
+static zend_class_entry *register_class_CMSampleBuffer(void)
 {
 	zend_class_entry ce, *class_entry;
 
-	INIT_CLASS_ENTRY(ce, "CMSampleBuffer", NULL);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+	INIT_CLASS_ENTRY(ce, "CMSampleBuffer", class_CMSampleBuffer_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }
 
-static zend_class_entry *register_class_CMBlockBuffer(zend_class_entry *class_entry_CFType)
+static zend_class_entry *register_class_CMBlockBuffer(void)
 {
 	zend_class_entry ce, *class_entry;
 
-	INIT_CLASS_ENTRY(ce, "CMBlockBuffer", NULL);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+	INIT_CLASS_ENTRY(ce, "CMBlockBuffer", class_CMBlockBuffer_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }
 
-static zend_class_entry *register_class_CMFormatDescription(zend_class_entry *class_entry_CFType)
+static zend_class_entry *register_class_CMFormatDescription(void)
 {
 	zend_class_entry ce, *class_entry;
 
-	INIT_CLASS_ENTRY(ce, "CMFormatDescription", NULL);
-	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_CFType, ZEND_ACC_NOT_SERIALIZABLE);
+	INIT_CLASS_ENTRY(ce, "CMFormatDescription", class_CMFormatDescription_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

@@ -20,24 +20,10 @@ if test "$PHP_AVKIT" != "no"; then
     AC_DEFINE([AVKIT_PROBES], [1], [Kept refusal sites can be turned off through env AVKIT_PROBE_OFF])
   fi
 
-  dnl avkit's classes are ext-appkit objects: it compiles against appkit's headers, in php-src's
-  dnl ext/appkit when both are compiled into PHP, else where a phpize build's PHP installed them.
-  if test -f "$abs_srcdir/ext/appkit/php_appkit_api.h"; then
-    avkit_appkit_inc="$abs_srcdir/ext/appkit"
-  elif test -n "$PHP_CONFIG"; then
-    avkit_appkit_inc="`$PHP_CONFIG --include-dir`/ext/appkit"
-  else
-    avkit_appkit_inc="$phpincludedir/ext/appkit"
-  fi
-  if test ! -f "$avkit_appkit_inc/php_appkit_api.h"; then
-    AC_MSG_ERROR([avkit needs ext-appkit installed first: $avkit_appkit_inc/php_appkit_api.h not found])
-  fi
-
-  AVKIT_SOURCES="src/avkit.m src/CoreVideo.m src/CoreMedia.m src/AVFoundation.m src/AVFAudio.m src/AVPlayerView.m"
+  AVKIT_SOURCES="src/avkit.m src/runtime.m src/CoreVideo.m src/CoreMedia.m src/AVFoundation.m src/AVFAudio.m src/AVPlayerView.m"
 
   dnl No C sources: every translation unit is Objective-C, compiled by the rules below.
   PHP_NEW_EXTENSION([avkit], [], [$ext_shared],, [-DZEND_ENABLE_STATIC_TSRMLS_CACHE=1])
-  PHP_ADD_EXTENSION_DEP([avkit], [appkit])
   PHP_ADD_BUILD_DIR([$ext_builddir/src])
 
   dnl PHP_ADD_SOURCES only knows .c/.s/.S/.cpp, so the .m rules are written the way
@@ -45,8 +31,8 @@ if test "$PHP_AVKIT" != "no"; then
   dnl phpize build, PHP's own objects when compiled into PHP. -fno-objc-arc: retain/release
   dnl are explicit.
   case $ext_dir in
-    "") avkit_srcdir="$abs_srcdir/"; avkit_bdir=""; avkit_inc="-I. -I$abs_srcdir -I$avkit_appkit_inc" ;;
-    *) avkit_srcdir="$abs_srcdir/$ext_dir/"; avkit_bdir="$ext_dir/"; avkit_inc="-I$avkit_bdir -I$avkit_srcdir -I$avkit_appkit_inc" ;;
+    "") avkit_srcdir="$abs_srcdir/"; avkit_bdir=""; avkit_inc="-I. -I$abs_srcdir" ;;
+    *) avkit_srcdir="$abs_srcdir/$ext_dir/"; avkit_bdir="$ext_dir/"; avkit_inc="-I$avkit_bdir -I$avkit_srcdir" ;;
   esac
   if test "$ext_shared" = "yes"; then
     avkit_cc="$shared_c_pre $avkit_inc $shared_c_meta -DZEND_COMPILE_DL_EXT=1"
@@ -71,7 +57,8 @@ EOF
 
   dnl Shared, the frameworks go to the .so; compiled in, to PHP's own link line.
   dnl CoreAudioTypes (kAudioFormatLinearPCM) has headers and no library: it is not linked.
-  AVKIT_FRAMEWORKS="Foundation AppKit AVFoundation AVFAudio AVKit CoreAudioTypes CoreMedia CoreVideo"
+  dnl CoreFoundation: CF objects are retained, released and typed by CFTypeID. AppKit: AVPlayerView is an NSView.
+  AVKIT_FRAMEWORKS="Foundation CoreFoundation AppKit AVFoundation AVFAudio AVKit CoreAudioTypes CoreMedia CoreVideo"
   AVKIT_LINKED=`echo "$AVKIT_FRAMEWORKS" | $SED -e 's/CoreAudioTypes//'`
   if test "$ext_shared" = "yes"; then
     for avkit_framework in $AVKIT_LINKED; do
