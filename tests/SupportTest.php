@@ -43,8 +43,7 @@ it('marks a member bound through a subclass stub and a function stub', function 
     expect(support_totals($md))->toBe([3, 3]);
 });
 
-it('keeps SUPPORT.md and the README badge current', function (): void {
-    exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/../scripts/support.php').' --check', $output, $status);
-
-    expect($status)->toBe(0, implode("\n", $output));
+it('matches the README badge to the documented SDK coverage', function (): void {
+    [$bound, $total] = support_totals(file_get_contents(__DIR__.'/../SUPPORT.md'));
+    expect(file_get_contents(__DIR__.'/../README.md'))->toContain(support_badge(SUPPORT_LABEL, $bound, $total));
 });

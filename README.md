@@ -3,7 +3,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/avkit/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/avkit/actions/workflows/ci.yml)
 [![AVFoundation API](https://img.shields.io/badge/AVFoundation_API-3.5%25_%2893%2F2658%29-blue?style=flat-square)](SUPPORT.md)
 
-1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.11.4. macOS only.
+1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.12.0. macOS only.
 
 A handle is one PHP object per native object, retained while PHP holds it. avkit depends on no other extension: an `NSURL` is a URL string, an `NSError` is `['domain', 'code', 'localizedDescription']`, a `CGSize` is `[width, height]` and an `NSRect` is `[x, y, width, height]`. Another extension takes an avkit object by its address: `NSView::fromPointer($playerView->pointer())` puts an `AVPlayerView` into an ext-appkit view hierarchy. An `NSException` becomes `AVKitException`.
 
@@ -13,6 +13,14 @@ A handle is one PHP object per native object, retained while PHP holds it. avkit
 - PHP 8.4, NTS or ZTS
 
 ## Install
+
+On Apple silicon, choose the Homebrew formula for your PHP version and thread mode. For example, with PHP 8.4 NTS run
+
+```bash
+brew install php-io-extensions/tap/php8.4-avkit
+```
+
+For ZTS use `php8.4-zts-avkit`. macOS supplies all the native frameworks. The [Homebrew tap](https://github.com/php-io-extensions/homebrew-tap) also provides the `mackit` set with AppKit, AVKit, Metal, posi and SPIRV-Cross.
 
 Through PIE:
 
@@ -98,7 +106,7 @@ do {
 
 ## Test
 
-The tests drive the run loop and notifications through ext-appkit, a dev requirement only.
+The Pest 5 suite uses ext-appkit ^0.12.0 for the run loop, views and notifications. Only the tests require it.
 
 ```bash
 composer install

@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-avkit
 
-1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, on avkit's own object model, depending on no other extension. Version 0.11.4. macOS only.
+1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, on avkit's own object model, depending on no other extension. Version 0.12.0. macOS only.
 
 # API
 

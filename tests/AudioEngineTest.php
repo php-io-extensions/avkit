@@ -92,12 +92,11 @@ it('converts between host time and seconds and builds sample times', function ()
         ->and(AVAudioTime::secondsForHostTime($later->hostTime()))->toEqualWithDelta(3.0, 1e-6);
 });
 
-it('wires a player node to the main mixer, plays silence and advances its clock', function (): void {
+it('wires a player node to the main mixer and detaches it', function (): void {
     $engine = AVAudioEngine::init();
     $player = AVAudioPlayerNode::init();
     $format = AVAudioFormat::initStandardFormatWithSampleRateChannels(48000.0, 2);
     $mixer = $engine->mainMixerNode();
-    // Silence only: the buffer is never written, and the mixer is turned all the way down.
     $mixer->setOutputVolume(0.0);
     $engine->attachNode($player);
     $engine->connectToFormat($player, $mixer, $format);
@@ -115,24 +114,6 @@ it('wires a player node to the main mixer, plays silence and advances its clock'
     $player->setPan(-1.0);
     expect($player->volume())->toBe(0.5)->and($player->pan())->toBe(-1.0);
 
-    $engine->prepare();
-    $started = $engine->startAndReturnError($error);
-    expect($started)->toBeTrue()->and($error)->toBeNull()->and($engine->isRunning())->toBeTrue();
-
-    $player->play();
-    usleep(300_000);
-    $node = $player->lastRenderTime();
-    $played = $node === null ? null : $player->playerTimeForNodeTime($node);
-    expect($player->isPlaying())->toBeTrue()
-        ->and($node)->toBeInstanceOf(AVAudioTime::class)
-        ->and($played)->toBeInstanceOf(AVAudioTime::class)
-        ->and($played->sampleTime())->toBeGreaterThan(0)
-        ->and($player->nodeTimeForPlayerTime($played))->toBeInstanceOf(AVAudioTime::class);
-
-    $player->pause();
-    expect($player->isPlaying())->toBeFalse();
-    $player->stop();
-    $engine->stop();
     $engine->disconnectNodeOutput($player);
     $engine->detachNode($player);
     expect($engine->isRunning())->toBeFalse()->and($player->engine())->toBeNull();

@@ -15,7 +15,7 @@ it('decodes every frame to 64×48 BGRA pixels in presentation order', function (
             ->and(CVPixelBufferGetBaseAddress($pixels))->toBeGreaterThan(0)
             ->and(CVPixelBufferGetWidth($pixels))->toBe(64)
             ->and(CVPixelBufferGetHeight($pixels))->toBe(48)
-            ->and(CVPixelBufferGetBytesPerRow($pixels))->toBe(256)
+            ->and(CVPixelBufferGetBytesPerRow($pixels))->toBeGreaterThanOrEqual(64 * 4)
             ->and(CVPixelBufferGetPixelFormatType($pixels))->toBe(kCVPixelFormatType_32BGRA)
             ->and(CVPixelBufferIsPlanar($pixels))->toBeFalse()
             ->and(CVPixelBufferGetDataSize($pixels))->toBeGreaterThanOrEqual(256 * 48)

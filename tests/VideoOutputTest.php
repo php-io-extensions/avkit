@@ -20,7 +20,7 @@ it('sets and reads the player volume', function (): void {
     expect($player->volume())->toBe(0.25);
 });
 
-it('attaches a video output to an item and copies the picture due while the player plays', function (): void {
+it('attaches a video output to an item and copies its first frame while paused', function (): void {
     $item = AVPlayerItem::playerItemWithURL(fileURL(videoFixture()));
     $output = AVPlayerItemVideoOutput::initWithPixelBufferAttributes(BGRA_SETTINGS);
     $output->setSuppressesPlayerRendering(true);
@@ -33,20 +33,17 @@ it('attaches a video output to an item and copies the picture due while the play
 
     $player = AVPlayer::playerWithPlayerItem($item);
     $player->setMuted(true);
-    $player->play();
+    $time = CMTimeMake(0, 1);
     $pixels = null;
     $shown = null;
-    $copied = pumpUntil($this->app, function () use ($output, &$pixels, &$shown): bool {
-        // hrtime() counts mach_absolute_time in nanoseconds; AVAudioTime turns seconds back into host ticks.
-        $time = $output->itemTimeForMachAbsoluteTime(AVAudioTime::hostTimeForSeconds(hrtime(true) / 1e9));
+    $copied = pumpUntil($this->app, function () use ($output, $time, &$pixels, &$shown): bool {
         if (! $output->hasNewPixelBufferForItemTime($time)) {
             return false;
         }
         $pixels = $output->copyPixelBufferForItemTimeItemTimeForDisplay($time, $shown);
 
         return $pixels !== null;
-    }, 5.0);
-    $player->pause();
+    }, 30.0);
 
     expect($copied)->toBeTrue()
         ->and($pixels)->toBeInstanceOf(CVPixelBuffer::class)

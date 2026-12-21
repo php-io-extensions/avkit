@@ -45,7 +45,7 @@ void avkit_object_setup(zend_class_entry *ce)
 
 	if (!handlers_ready) {
 		memcpy(&avkit_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-		avkit_handlers.offset = XtOffsetOf(avkit_object, std);
+		avkit_handlers.offset = offsetof(avkit_object, std);
 		avkit_handlers.free_obj = avkit_free_object;
 		avkit_handlers.clone_obj = NULL;
 		avkit_handlers.compare = zend_objects_not_comparable;

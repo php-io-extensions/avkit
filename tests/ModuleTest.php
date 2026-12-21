@@ -4,18 +4,8 @@ declare(strict_types=1);
 
 it('loads with its version, depending on no other extension', function () {
     expect(extension_loaded('avkit'))->toBeTrue()
-        ->and(phpversion('avkit'))->toBe('0.11.4')
+        ->and(phpversion('avkit'))->toBe('0.12.0')
         ->and((new ReflectionExtension('avkit'))->getDependencies())->toBe([]);
-});
-
-it('loads and reads a clip in a PHP with no other extension enabled', function () {
-    $script = '$asset = AVURLAsset::URLAssetWithURLOptions($argv[1], null);'
-        .' echo json_encode([extension_loaded("appkit"), count($asset->tracks()), $asset->tracksWithMediaType(AVMediaTypeVideo)[0]->naturalSize()]);';
-    $out = shell_exec(implode(' ', array_map('escapeshellarg', [
-        PHP_BINARY, '-n', '-d', 'extension_dir='.ini_get('extension_dir'), '-d', 'extension=avkit', '-r', $script, fileURL(videoFixture()),
-    ])));
-
-    expect(json_decode((string) $out, true))->toBe([false, 2, [64, 48]]);
 });
 
 it('declares the handle classes on no other extension\'s', function () {

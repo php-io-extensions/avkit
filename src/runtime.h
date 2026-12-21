@@ -14,6 +14,7 @@
 # include "config.h"
 #endif
 
+#include <stddef.h>
 #include "php.h"
 #include "zend_enum.h"
 #include "zend_exceptions.h"
@@ -41,7 +42,7 @@ typedef struct {
 
 static zend_always_inline avkit_object *avkit_object_from(zend_object *obj)
 {
-	return (avkit_object *) ((char *) obj - XtOffsetOf(avkit_object, std));
+	return (avkit_object *) ((char *) obj - offsetof(avkit_object, std));
 }
 
 #define AVKIT_ID(zobj) ((id) avkit_object_from(zobj)->ptr)
