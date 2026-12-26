@@ -81,8 +81,11 @@ for cell in $CELLS; do
         build_note="$((SECONDS - started)) s"
     fi
 
-    # The module loads with no other extension beside it, as it does for a user who installs it alone.
+    # The module loads and works with no other extension beside it, as it does for a user who
+    # installs it alone: alone.php uses it that way and exits 0.
     "$bin/php" -n -d "extension=$built" --ri "$EXTENSION" | sed -n '1,4p'
+    (cd "$ROOT" && "$bin/php" -n -d "extension=$built" .github/scripts/alone.php) \
+        || { echo "PHP $series $ts: the module does not work with no other extension loaded" >&2; exit 1; }
 
     # This cell's ini folder: an empty php.ini, then the suite's extensions from the tap and the module built here.
     ini="$WORK/ini-$series-$ts"
