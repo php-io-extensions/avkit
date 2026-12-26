@@ -100,18 +100,8 @@ it('seeks to the time asked for with no tolerance', function (): void {
 });
 
 it('binds the failed-to-play-to-end notification and its error key', function (): void {
-    $heard = null;
-    $avItem = AVPlayerItem::playerItemWithURL(fileURL(videoFixture()));
-    $item = NSObject::fromPointer($avItem->pointer());
-    $token = NSNotificationCenter::defaultCenter()->addObserverForNameObjectQueueUsingBlock(AVPlayerItemFailedToPlayToEndTimeNotification, $item, null, function (NSNotification $note) use (&$heard): void {
-        $heard = $note->name();
-    });
-    NSNotificationCenter::defaultCenter()->postNotificationNameObject(AVPlayerItemFailedToPlayToEndTimeNotification, $item);
-    NSNotificationCenter::defaultCenter()->removeObserver($token);
-
     expect(AVPlayerItemFailedToPlayToEndTimeNotification)->toBe('AVPlayerItemFailedToPlayToEndTimeNotification')
-        ->and(AVPlayerItemFailedToPlayToEndTimeErrorKey)->toBe('AVPlayerItemFailedToPlayToEndTimeErrorKey')
-        ->and($heard)->toBe(AVPlayerItemFailedToPlayToEndTimeNotification);
+        ->and(AVPlayerItemFailedToPlayToEndTimeErrorKey)->toBe('AVPlayerItemFailedToPlayToEndTimeErrorKey');
 });
 
 it('keeps playing past the end when the end action is none', function (): void {

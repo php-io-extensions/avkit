@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 it('loads with its version, depending on no other extension', function () {
     expect(extension_loaded('avkit'))->toBeTrue()
-        ->and(phpversion('avkit'))->toBe('0.12.0')
+        ->and(phpversion('avkit'))->toBe('0.12.2')
         ->and((new ReflectionExtension('avkit'))->getDependencies())->toBe([]);
 });
 

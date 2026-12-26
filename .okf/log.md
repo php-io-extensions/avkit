@@ -27,3 +27,10 @@
 ## 2026-12-21
 
 * 0.12.0 uses standard C `offsetof` for PHP 8.6. Pest 5 tests use ext-appkit ^0.12.0, a paused video frame and an audio graph that needs no playback. CI covers Sequoia and Tahoe, with Homebrew publishing on version tags. See [build](runbooks/build.md).
+
+## 2026-12-26
+
+* **Version**: 0.12.2 in `PHP_AVKIT_VERSION` (`php_avkit.h`), the version test, the README, the bundle index and AGENTS. No 0.12.1 was released: the number matches ext-appkit's in the tap's `mackit` set. No API or behaviour change.
+* **Tests**: ext-appkit stays a dev requirement for two things avkit does not bind: the main run loop, without which an `AVPlayerItem` never leaves `UNKNOWN` (measured with avkit loaded alone, 10 s), and the parent view an `AVPlayerView` goes into by address. The notification test asserts the two constants only; its post and observe went through ext-appkit and showed nothing of avkit. 40 passed, none skipped, on Homebrew PHP 8.4 and 8.5 NTS and ZTS and 8.6 NTS.
+* **CI**: one job per macOS, on the runner its `RUNNER_MACOS_*` variable names: Sequoia builds and tests every PHP, Tahoe and Golden Gate one each (`.github/scripts/cells.sh`). ext-appkit comes from the tap as a user gets it; each module is first loaded with no other extension. Modules are cached by their sources, the suite has a five-minute limit, and a pushed tag starts no suite.
+* **Homebrew**: `extra.venusian.system.brew.bottles` is `per-release` in `composer.json`, so the tap builds and tests avkit's bottles on each macOS release.

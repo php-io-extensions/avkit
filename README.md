@@ -3,7 +3,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/avkit/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/avkit/actions/workflows/ci.yml)
 [![AVFoundation API](https://img.shields.io/badge/AVFoundation_API-3.5%25_%2893%2F2658%29-blue?style=flat-square)](SUPPORT.md)
 
-1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.12.0. macOS only.
+1:1 PHP bindings of AVFoundation, AVFAudio, AVKit, CoreMedia and CoreVideo, as classes and functions named after their native counterparts. Version 0.12.2. macOS only.
 
 A handle is one PHP object per native object, retained while PHP holds it. avkit depends on no other extension: an `NSURL` is a URL string, an `NSError` is `['domain', 'code', 'localizedDescription']`, a `CGSize` is `[width, height]` and an `NSRect` is `[x, y, width, height]`. Another extension takes an avkit object by its address: `NSView::fromPointer($playerView->pointer())` puts an `AVPlayerView` into an ext-appkit view hierarchy. An `NSException` becomes `AVKitException`.
 
@@ -106,7 +106,7 @@ do {
 
 ## Test
 
-The Pest 5 suite uses ext-appkit ^0.12.0 for the run loop, views and notifications. Only the tests require it.
+The Pest 5 suite uses ext-appkit ^0.12.0 for the run loop and a parent view. Only the tests require it.
 
 ```bash
 composer install
